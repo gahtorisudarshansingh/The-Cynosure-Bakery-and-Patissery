@@ -847,6 +847,19 @@
     html.is-mobile .hero-controls .arrow-next { right: 8px; }
     html.is-mobile .hero-controls .arrow-btn svg { width: 24px; height: 24px; }
 
+    /* Screen-reader only utility */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
     /* ================= MENU SECTION (fluid CSS, seamless category background) ================= */
     .menu-section {
       position: relative;
@@ -912,15 +925,7 @@
       margin: 0 auto;
     }
 
-    @media (max-width: 960px) {
-      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-    }
-
-    @media (max-width: 379px) {
-      .product-grid { grid-template-columns: 1fr; }
-    }
-
-    /* Product Card */
+    /* Product Card (961px+ default: 3-column vertical card) */
     .product-card {
       position: relative;
       display: flex;
@@ -931,6 +936,7 @@
       padding: 1.1rem;
       box-shadow: 0 12px 30px rgba(43, 7, 18, 0.12);
       transition: transform 250ms var(--ease-out), box-shadow 250ms var(--ease-out), opacity 250ms ease;
+      min-width: 0;
     }
 
     .product-card.is-hidden-reveal {
@@ -956,7 +962,7 @@
       transition: opacity 250ms ease, transform 250ms ease;
     }
 
-    @media (hover: hover) {
+    @media (hover: hover) and (pointer: fine) {
       .product-card.is-settled:hover {
         transform: translateY(-8px);
         box-shadow: 0 24px 44px rgba(43, 7, 18, 0.22);
@@ -965,20 +971,22 @@
 
     .card-media {
       position: relative;
+      width: 100%;
       aspect-ratio: 1 / 1;
       border-radius: 20px;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1rem;
+      padding: 0.75rem;
       cursor: pointer;
+      flex-shrink: 0;
       background: radial-gradient(circle at 50% 55%, rgba(var(--cat-rgb), 0.24) 0%, rgba(var(--cat-rgb), 0.06) 68%, transparent 100%);
     }
 
     .card-media img {
-      width: 86%;
-      height: 86%;
+      width: 100%;
+      height: 100%;
       object-fit: contain;
       filter: drop-shadow(0 14px 14px rgba(60, 25, 25, 0.28));
       transition: transform 250ms var(--ease-out);
@@ -986,33 +994,41 @@
     }
 
     .img-placeholder {
-      width: 80%;
-      aspect-ratio: 1 / 1;
-      border-radius: 50%;
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
       border: 2px dashed rgba(var(--cat-rgb), 0.58);
-      background: rgba(var(--cat-rgb), 0.09);
+      background: rgba(var(--cat-rgb), 0.08);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.55rem;
-      padding: 1rem;
-      text-align: center;
+      overflow: hidden;
       color: var(--ink-75);
     }
 
     .img-placeholder svg {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
       stroke: rgb(var(--cat-rgb));
       opacity: 0.9;
     }
 
-    .img-placeholder span {
-      font-size: 0.8rem;
-      font-weight: 600;
-      line-height: 1.25;
-      color: var(--ink);
+    .img-placeholder.is-compact {
+      border-radius: 10px;
+      border-width: 1.5px;
+    }
+
+    .img-placeholder.is-compact svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .card-content {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
     }
 
     .card-tags {
@@ -1030,6 +1046,7 @@
       background: rgba(43, 7, 18, 0.07);
       color: var(--ink-75);
       line-height: 1.2;
+      white-space: nowrap;
     }
 
     .card-tag.is-eggless {
@@ -1044,15 +1061,23 @@
       line-height: 1.25;
       color: var(--ink);
       cursor: pointer;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .card-name:hover { color: var(--crimson); }
 
-    .card-details {
-      margin: 0.3rem 0 0;
-      font-size: 0.875rem;
+    .card-desc {
+      margin: 0.35rem 0 0;
+      font-size: 0.86rem;
       color: var(--ink-75);
-      line-height: 1.4;
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .variant-row {
@@ -1072,6 +1097,7 @@
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
       transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
     }
 
@@ -1086,7 +1112,8 @@
       padding-top: 0.9rem;
       display: flex;
       align-items: baseline;
-      gap: 0.5rem;
+      gap: 0.42rem;
+      flex-wrap: wrap;
     }
 
     .card-price {
@@ -1094,6 +1121,13 @@
       font-size: clamp(1.35rem, 2.2vw, 1.625rem);
       line-height: 1.1;
       color: var(--ink);
+    }
+
+    .price-approx {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-75);
+      line-height: 1;
     }
 
     .price-request-badge {
@@ -1131,11 +1165,12 @@
       justify-content: center;
       gap: 0.45rem;
       min-height: 44px;
-      padding: 0.6rem 1rem;
+      padding: 0.6rem 0.85rem;
       border-radius: 999px;
       font-size: 0.875rem;
       font-weight: 600;
       line-height: 1.15;
+      white-space: nowrap;
       cursor: pointer;
       text-decoration: none;
       border: 1.5px solid transparent;
@@ -1150,7 +1185,10 @@
       color: var(--cream);
     }
 
-    .btn-primary:hover:not(:disabled) { transform: scale(1.04); background: var(--crimson); }
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover:not(:disabled) { transform: scale(1.04); background: var(--crimson); }
+      .btn-crimson:hover:not(:disabled) { transform: scale(1.04); }
+    }
     .btn-primary:active:not(:disabled) { transform: scale(0.97); }
 
     .btn-outline {
@@ -1166,7 +1204,6 @@
       color: #FFFFFF;
     }
 
-    .btn-crimson:hover:not(:disabled) { transform: scale(1.04); }
     .btn-crimson:active:not(:disabled) { transform: scale(0.97); }
 
     /* Quantity stepper (spring pop when morphed from Add to cart) */
@@ -1232,6 +1269,219 @@
 
     .custom-cake-card h3 { margin: 0; font-size: 1.35rem; font-weight: 700; }
     .custom-cake-card p { margin: 0; font-size: 0.92rem; opacity: 0.92; max-width: 24ch; }
+
+    /* Cakes caption under grid */
+    .menu-cakes-note {
+      margin: 1.35rem auto 0;
+      max-width: 1200px;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.9);
+      text-align: center;
+      text-shadow: var(--ui-shadow);
+    }
+
+    /* Tablet breakpoint: 601px to 960px (2 columns of vertical cards) */
+    @media (max-width: 960px) and (min-width: 601px) {
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .card-media {
+        padding: 0.5rem;
+      }
+
+      .card-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .card-actions .btn {
+        font-size: 0.85rem;
+        padding: 0.55rem 0.65rem;
+      }
+    }
+
+    /* Phone breakpoint: 600px and narrower (1 column of compact horizontal cards) */
+    @media (max-width: 600px) {
+      .menu-section {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+
+      .menu-header {
+        margin-bottom: 1.5rem;
+      }
+
+      .menu-title {
+        font-size: clamp(40px, 11vw, 64px);
+      }
+
+      .menu-meta {
+        margin-top: 0.7rem;
+        gap: 0.5rem;
+        font-size: 0.9rem;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+      }
+
+      .product-card:not(.custom-cake-card) {
+        display: grid;
+        grid-template-columns: 112px minmax(0, 1fr);
+        gap: 0.85rem;
+        padding: 0.85rem;
+        border-radius: 22px;
+        align-items: start;
+      }
+
+      .product-card:not(.custom-cake-card) .card-media {
+        width: 112px;
+        height: 112px;
+        aspect-ratio: 1 / 1;
+        border-radius: 16px;
+        padding: 0.35rem;
+      }
+
+      .product-card:not(.custom-cake-card) .card-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .product-card:not(.custom-cake-card) .card-content {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        overflow: hidden;
+      }
+
+      .product-card:not(.custom-cake-card) .card-tags {
+        margin-top: 0;
+        flex-wrap: nowrap;
+        overflow: hidden;
+        gap: 0.3rem;
+      }
+
+      .product-card:not(.custom-cake-card) .card-tag {
+        font-size: 0.68rem;
+        white-space: nowrap;
+        padding: 0.18rem 0.48rem;
+        flex-shrink: 0;
+      }
+
+      .product-card:not(.custom-cake-card) .card-tag:nth-child(2) {
+        min-width: 0;
+        flex-shrink: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .product-card:not(.custom-cake-card) .card-tag:nth-child(n+3) {
+        display: none;
+      }
+
+      .product-card:not(.custom-cake-card) .card-name {
+        margin-top: 0.32rem;
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1.25;
+        -webkit-line-clamp: 2;
+      }
+
+      .product-card:not(.custom-cake-card) .card-desc {
+        margin-top: 0.22rem;
+        font-size: 0.8rem;
+        line-height: 1.4;
+        color: var(--ink);
+        opacity: 0.75;
+        -webkit-line-clamp: 2;
+      }
+
+      .product-card:not(.custom-cake-card) .variant-row {
+        margin-top: 0.45rem;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 0.4rem;
+        max-width: 100%;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .product-card:not(.custom-cake-card) .variant-row::-webkit-scrollbar {
+        display: none;
+      }
+
+      .product-card:not(.custom-cake-card) .variant-pill {
+        height: 34px;
+        min-height: 34px;
+        padding: 0 0.72rem;
+        flex: 0 0 auto;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .product-card:not(.custom-cake-card) .card-price-row {
+        margin-top: 0.45rem;
+        padding-top: 0;
+        gap: 0.35rem;
+        flex-wrap: nowrap;
+      }
+
+      .product-card:not(.custom-cake-card) .card-price {
+        font-size: 1.2rem;
+        font-weight: 700;
+        line-height: 1.15;
+      }
+
+      .product-card:not(.custom-cake-card) .price-approx {
+        font-size: 0.75rem;
+      }
+
+      .product-card:not(.custom-cake-card) .card-actions {
+        grid-column: 1 / -1;
+        margin-top: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.55rem;
+      }
+
+      .product-card:not(.custom-cake-card) .card-actions.is-single {
+        grid-template-columns: 1fr;
+      }
+
+      .product-card:not(.custom-cake-card) .card-actions .btn {
+        height: 44px;
+        min-height: 44px;
+        font-size: 0.85rem;
+        white-space: nowrap;
+        padding: 0 0.65rem;
+      }
+
+      .product-card:not(.custom-cake-card) .card-actions .qty-stepper {
+        height: 44px;
+        min-height: 44px;
+        width: 100%;
+      }
+
+      .custom-cake-card {
+        display: flex;
+        flex-direction: column;
+        border-radius: 22px;
+        padding: 1.5rem 1.25rem;
+      }
+
+      .menu-cakes-note {
+        font-size: 0.8rem;
+      }
+    }
 
     /* ================= FOOTER ================= */
     .site-footer {
@@ -1382,8 +1632,10 @@
     .dialog-close:hover { background: rgba(43, 7, 18, 0.16); }
 
     .qv-media {
+      width: 100%;
       aspect-ratio: 1 / 1;
       border-radius: 22px;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1402,7 +1654,7 @@
     .qv-body h2 { margin: 0.4rem 0 0; font-size: clamp(1.4rem, 2.6vw, 1.85rem); line-height: 1.2; }
     .qv-desc { margin: 0.65rem 0 0; font-size: 0.95rem; color: var(--ink-75); line-height: 1.5; }
     .qv-details-list { margin: 0.75rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .qv-price { margin: 1rem 0 0; font-size: 1.75rem; font-weight: 700; }
+    .qv-price { margin: 1rem 0 0; font-size: 1.75rem; font-weight: 700; display: flex; align-items: baseline; gap: 0.45rem; flex-wrap: wrap; }
     .qv-controls { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
 
     /* Drawers (Cart, My Cynosure, Checkout) */
@@ -2181,6 +2433,7 @@
           </div>
         </div>
         <div class="product-grid" id="productGrid"></div>
+        <p class="menu-cakes-note" id="menuCakesNote" hidden>Custom designs, toppings and photo cakes may change the price. Message us on WhatsApp to confirm.</p>
       </div>
     </section>
   </main>
@@ -2301,34 +2554,313 @@
 
     const PRODUCTS = [
       // BREADS
-      { id: 'sourdough', category: 'breads', name: 'Slow-Fermented Sourdough', imageId: 'sourdough-boule', details: '45% whole wheat · slow-fermented', tags: ['Fresh daily'], price: 140, approx: true, description: 'Slow-fermented 45% whole wheat sourdough baked fresh in Jalandhar. 100% eggless, no preservatives.' },
-      { id: 'brown-bread', category: 'breads', name: 'Whole Wheat Brown Bread', imageId: 'bread-bag-logo', details: '100% whole wheat · sliced', tags: ['Fresh daily'], price: 60, approx: true, description: 'Soft 100% whole wheat sliced brown bread. Fresh daily batches, no preservatives or palm oil.' },
-      { id: 'seeded-loaf', category: 'breads', name: 'Seeded Loaf', imageId: 'bread-seeded-loaf', details: 'Sliced · baked fresh daily', tags: ['Fresh daily'], price: null, approx: false },
-      { id: 'milk-bread', category: 'breads', name: 'Milk Bread', imageId: 'milk-bread', details: 'Baked fresh daily', tags: ['Fresh daily'], price: null, approx: false },
-      { id: 'pistachio-bun', category: 'breads', name: 'Pistachio Bun', imageId: 'pistachio-bun', details: 'Baked fresh daily', tags: ['Fresh daily'], price: null, approx: false },
-      { id: 'croissant', category: 'breads', name: 'Butter Croissant', imageId: 'croissant', details: 'Baked fresh daily', tags: ['Fresh daily'], price: null, approx: false },
+      {
+        id: 'sourdough',
+        category: 'breads',
+        name: 'Slow-Fermented Sourdough',
+        imageId: 'sourdough-boule',
+        details: '45% whole wheat · slow-fermented',
+        tags: ['Fresh daily'],
+        variants: [
+          { label: '400 g', price: 140, approx: true },
+          { label: '800 g', price: 270 }
+        ],
+        description: 'Slow-fermented sourdough with 45% whole wheat, a crisp golden crust and an open, chewy crumb. Baked fresh daily.'
+      },
+      {
+        id: 'brown-bread',
+        category: 'breads',
+        name: 'Whole Wheat Brown Bread',
+        imageId: 'bread-bag-logo',
+        details: '100% whole wheat · sliced',
+        tags: ['Fresh daily'],
+        variants: [
+          { label: '400 g', price: 60, approx: true },
+          { label: '800 g', price: 115 }
+        ],
+        description: 'Soft sliced loaf made with 100% whole wheat. Everyday bread, baked fresh with no preservatives.'
+      },
+      {
+        id: 'seeded-loaf',
+        category: 'breads',
+        name: 'Seeded Loaf',
+        imageId: 'bread-seeded-loaf',
+        details: 'Sliced · baked fresh daily',
+        tags: ['Fresh daily'],
+        variants: [
+          { label: '400 g', price: 120 },
+          { label: '800 g', price: 230 }
+        ],
+        description: 'Sliced loaf with a seeded crust and a hearty bite. Baked fresh daily, no preservatives.'
+      },
+      {
+        id: 'milk-bread',
+        category: 'breads',
+        name: 'Milk Bread',
+        imageId: 'milk-bread',
+        details: 'Baked fresh daily',
+        tags: ['Fresh daily'],
+        variants: [
+          { label: '400 g', price: 70 },
+          { label: '800 g', price: 130 }
+        ],
+        description: 'Soft, tender sliced loaf for toast and sandwiches. Baked fresh daily, 100% eggless.'
+      },
+      {
+        id: 'pistachio-bun',
+        category: 'breads',
+        name: 'Pistachio Bun',
+        imageId: 'pistachio-bun',
+        details: 'Baked fresh daily',
+        tags: ['Fresh daily'],
+        variants: [
+          { label: '1 pc', price: 70 },
+          { label: 'Pack of 4', price: 260 }
+        ],
+        description: 'A soft bun finished with pistachio. Baked fresh daily, 100% eggless.'
+      },
+      {
+        id: 'croissant',
+        category: 'breads',
+        name: 'Butter Croissant',
+        imageId: 'croissant',
+        details: 'Baked fresh daily',
+        tags: ['Fresh daily'],
+        variants: [
+          { label: '1 pc', price: 90 },
+          { label: 'Pack of 4', price: 340 }
+        ],
+        description: 'Flaky, golden layers in a classic butter croissant. Baked fresh daily, 100% eggless.'
+      },
 
-      // CAKES (variants 500 g and 1 kg; prices null until confirmed by client)
-      { id: 'blueberry-lemon', category: 'cakes', name: 'Blueberry & Lemon Cake', imageId: 'cake-blueberry', details: '100% eggless · made to order', tags: ['Made to order'], variants: [{ label: '500 g', price: null }, { label: '1 kg', price: null }], approx: false, description: 'Custom 100% eggless cake made to order in Jalandhar. No preservatives or artificial colours.' },
-      { id: 'kiwi-pomegranate', category: 'cakes', name: 'Kiwi & Pomegranate Cake', imageId: 'cake-kiwi-pomegranate', details: '100% eggless · made to order', tags: ['Made to order'], variants: [{ label: '500 g', price: null }, { label: '1 kg', price: null }], approx: false },
-      { id: 'mango-orange', category: 'cakes', name: 'Mango & Orange Cake', imageId: 'cake-mango', details: '100% eggless · made to order', tags: ['Made to order'], variants: [{ label: '500 g', price: null }, { label: '1 kg', price: null }], approx: false },
-      { id: 'floral-rosette', category: 'cakes', name: 'White Floral Rosette Cake', imageId: 'cake-white-rosette', details: '100% eggless · made to order', tags: ['Made to order'], variants: [{ label: '500 g', price: null }, { label: '1 kg', price: null }], approx: false },
-      { id: 'caramel-nut', category: 'cakes', name: 'Caramel & Nut Cake', imageId: 'cake-caramel-nut', details: '100% eggless · made to order', tags: ['Made to order'], variants: [{ label: '500 g', price: null }, { label: '1 kg', price: null }], approx: false },
-      { id: 'ny-cheesecake', category: 'cakes', name: 'New York Baked Cheesecake', imageId: 'cheesecake-ny', details: '100% eggless · made to order', tags: ['Made to order'], variants: [{ label: '500 g', price: null }, { label: '1 kg', price: null }], approx: false },
+      // CAKES (all 100% eggless, made to order)
+      {
+        id: 'blueberry-lemon',
+        category: 'cakes',
+        name: 'Blueberry & Lemon Cake',
+        imageId: 'cake-blueberry',
+        details: '100% eggless · made to order',
+        tags: ['Made to order'],
+        variants: [
+          { label: '500 g', price: 650 },
+          { label: '1 kg', price: 1200 }
+        ],
+        description: 'Cream rosettes topped with blueberries and lemon zest. 100% eggless, made to order.'
+      },
+      {
+        id: 'kiwi-pomegranate',
+        category: 'cakes',
+        name: 'Kiwi & Pomegranate Cake',
+        imageId: 'cake-kiwi-pomegranate',
+        details: '100% eggless · made to order',
+        tags: ['Made to order'],
+        variants: [
+          { label: '500 g', price: 700 },
+          { label: '1 kg', price: 1300 }
+        ],
+        description: 'Cream-frosted cake topped with kiwi and pomegranate for a fresh, fruity finish. 100% eggless, made to order.'
+      },
+      {
+        id: 'mango-orange',
+        category: 'cakes',
+        name: 'Mango & Orange Cake',
+        imageId: 'cake-mango',
+        details: '100% eggless · made to order',
+        tags: ['Made to order'],
+        variants: [
+          { label: '500 g', price: 650 },
+          { label: '1 kg', price: 1200 }
+        ],
+        description: 'Golden mango pieces and a pistachio-crusted side on a cream cake. 100% eggless, made to order.'
+      },
+      {
+        id: 'floral-rosette',
+        category: 'cakes',
+        name: 'White Floral Rosette Cake',
+        imageId: 'cake-white-rosette',
+        details: '100% eggless · made to order',
+        tags: ['Made to order'],
+        variants: [
+          { label: '500 g', price: 600 },
+          { label: '1 kg', price: 1100 }
+        ],
+        description: 'White cream rosettes with bright orange marmalade accents. A pretty celebration cake, 100% eggless, made to order.'
+      },
+      {
+        id: 'caramel-nut',
+        category: 'cakes',
+        name: 'Caramel & Nut Cake',
+        imageId: 'cake-caramel-nut',
+        details: '100% eggless · made to order',
+        tags: ['Made to order'],
+        variants: [
+          { label: '500 g', price: 650 },
+          { label: '1 kg', price: 1200 }
+        ],
+        description: 'Caramel drizzle, crunchy nuts and cream rosettes. 100% eggless, made to order.'
+      },
+      {
+        id: 'chocolate-truffle',
+        category: 'cakes',
+        name: 'Chocolate Truffle Cake',
+        imageId: 'cake-chocolate-truffle',
+        details: 'Callebaut Belgian chocolate · made to order',
+        tags: ['Made to order', 'Belgian chocolate'],
+        variants: [
+          { label: '500 g', price: 700 },
+          { label: '1 kg', price: 1300 }
+        ],
+        description: 'Rich chocolate cake with piped chocolate swirls, made with Callebaut Belgian chocolate. 100% eggless, made to order.'
+      },
+      {
+        id: 'ny-cheesecake',
+        category: 'cakes',
+        name: 'New York Baked Cheesecake',
+        imageId: 'cheesecake-ny',
+        details: '100% eggless · made to order',
+        tags: ['Made to order'],
+        variants: [
+          { label: 'Slice', price: 180 },
+          { label: '500 g', price: 750 },
+          { label: '1 kg', price: 1400 }
+        ],
+        description: 'Classic baked cheesecake with a creamy centre. 100% eggless, made to order.'
+      },
 
       // DESSERTS
-      { id: 'brownie', category: 'desserts', name: 'Fudgy Brownie', imageId: 'brownie-slice', details: 'Made with Callebaut Belgian chocolate', tags: ['Belgian chocolate'], price: null, approx: false, description: 'Rich fudgy brownie crafted with Callebaut Belgian chocolate. 100% eggless, no preservatives.' },
-      { id: 'donut', category: 'desserts', name: 'Glazed Chocolate Donut', imageId: 'donut-glazed', details: '100% eggless', tags: ['Fresh daily'], price: null, approx: false },
-      { id: 'dessert-jar', category: 'desserts', name: 'Dessert Jar', imageId: 'dessert-jar-logo', details: '100% eggless · layered fresh', tags: ['Made to order'], variants: [{ label: 'Tiramisu', price: null }, { label: 'Tres Leches', price: null }], approx: false },
-      { id: 'fruit-tart', category: 'desserts', name: 'Fruit Tartlet', imageId: 'tartlet-fruit', details: 'Fresh fruit topping', tags: ['Fresh daily'], price: null, approx: false },
-      { id: 'madeleines', category: 'desserts', name: 'French Madeleines', imageId: 'madeleines', details: '100% eggless · fresh batch', tags: ['Fresh daily'], price: null, approx: false },
-      { id: 'cold-cheesecake', category: 'desserts', name: 'Cold Cheesecake', imageId: 'cheesecake-cold', details: '100% eggless · chilled dessert', tags: ['Made to order'], price: null, approx: false },
+      {
+        id: 'brownie',
+        category: 'desserts',
+        name: 'Fudgy Brownie',
+        imageId: 'brownie-slice',
+        details: 'Made with Callebaut Belgian chocolate',
+        tags: ['Belgian chocolate'],
+        variants: [
+          { label: '1 pc', price: 90 },
+          { label: 'Box of 4', price: 340 },
+          { label: 'Box of 6', price: 500 }
+        ],
+        description: 'Dense, fudgy brownie made with Callebaut Belgian chocolate. 100% eggless.'
+      },
+      {
+        id: 'donut',
+        category: 'desserts',
+        name: 'Glazed Chocolate Donut',
+        imageId: 'donut-glazed',
+        details: '100% eggless',
+        tags: ['Fresh daily'],
+        variants: [
+          { label: '1 pc', price: 80 },
+          { label: 'Box of 4', price: 300 }
+        ],
+        description: 'Soft eggless donut with a glossy chocolate glaze and a crunchy topping.'
+      },
+      {
+        id: 'dessert-jar',
+        category: 'desserts',
+        name: 'Dessert Jar',
+        imageId: 'dessert-jar-logo',
+        details: '100% eggless · layered fresh',
+        tags: ['Made to order'],
+        variants: [
+          { label: 'Tiramisu 200 g', price: 180 },
+          { label: 'Tres Leches 200 g', price: 170 }
+        ],
+        description: 'Layered dessert in a jar, in Tiramisu or Tres Leches. Easy to gift. 100% eggless.'
+      },
+      {
+        id: 'fruit-tart',
+        category: 'desserts',
+        name: 'Fruit Tartlet',
+        imageId: 'tartlet-fruit',
+        details: 'Fresh fruit topping',
+        tags: ['Fresh daily'],
+        variants: [
+          { label: '1 pc', price: 120 },
+          { label: 'Box of 4', price: 450 }
+        ],
+        description: 'Crisp tart shell topped with colourful fruit. 100% eggless.'
+      },
+      {
+        id: 'madeleines',
+        category: 'desserts',
+        name: 'French Madeleines',
+        imageId: 'madeleines',
+        details: '100% eggless · fresh batch',
+        tags: ['Fresh daily'],
+        variants: [
+          { label: 'Box of 6', price: 240 },
+          { label: 'Box of 12', price: 450 }
+        ],
+        description: 'Soft, shell-shaped French sponge cakes. Fresh batch, 100% eggless.'
+      },
+      {
+        id: 'cold-cheesecake',
+        category: 'desserts',
+        name: 'Cold Cheesecake',
+        imageId: 'cheesecake-cold',
+        details: '100% eggless · chilled dessert',
+        tags: ['Made to order'],
+        variants: [
+          { label: 'Slice', price: 160 },
+          { label: '500 g', price: 700 }
+        ],
+        description: 'Chilled, creamy cheesecake served cold. 100% eggless.'
+      },
 
       // SAVOURY
-      { id: 'focaccia-veg', category: 'savoury', name: 'Veg Focaccia', imageId: 'focaccia-veg', details: 'Baked fresh daily', tags: ['Fresh daily'], price: null, approx: false, description: 'Soft herbed vegetable focaccia baked fresh daily in Jalandhar. 100% eggless, no palm oil.' },
-      { id: 'cheese-garlic', category: 'savoury', name: 'Stuffed Cheese Garlic Bread', imageId: 'cheese-garlic-bread', details: 'Baked fresh daily', tags: ['Fresh daily'], price: null, approx: false },
-      { id: 'stuffed-buns', category: 'savoury', name: 'Stuffed Mini Buns', imageId: 'bun-stuffed', details: 'Baked fresh daily', tags: ['Fresh daily'], price: null, approx: false },
-      { id: 'savoury-bake', category: 'savoury', name: 'Savoury Bake', imageId: 'savoury-bake', details: 'Baked fresh daily', tags: ['Fresh daily'], price: null, approx: false }
+      {
+        id: 'focaccia-veg',
+        category: 'savoury',
+        name: 'Veg Focaccia',
+        imageId: 'focaccia-veg',
+        details: 'Baked fresh daily',
+        tags: ['Fresh daily'],
+        variants: [
+          { label: 'Half slab 250 g', price: 150 },
+          { label: 'Full slab 500 g', price: 280 }
+        ],
+        description: 'Soft focaccia slab topped with colourful vegetables, herbs and a creamy drizzle. Baked fresh daily.'
+      },
+      {
+        id: 'cheese-garlic',
+        category: 'savoury',
+        name: 'Stuffed Cheese Garlic Bread',
+        imageId: 'cheese-garlic-bread',
+        details: 'Baked fresh daily',
+        tags: ['Fresh daily'],
+        variants: [
+          { label: '250 g', price: 140 },
+          { label: '500 g', price: 260 }
+        ],
+        description: 'Garlic bread stuffed with melting cheese. Baked fresh daily, 100% eggless.'
+      },
+      {
+        id: 'stuffed-buns',
+        category: 'savoury',
+        name: 'Stuffed Mini Buns',
+        imageId: 'bun-stuffed',
+        details: 'Baked fresh daily',
+        tags: ['Fresh daily'],
+        variants: [
+          { label: 'Pack of 4', price: 160 },
+          { label: 'Pack of 8', price: 300 }
+        ],
+        description: 'Mini buns stuffed and topped with cheese and herbs, great for parties and sharing.'
+      },
+      {
+        id: 'savoury-bake',
+        category: 'savoury',
+        name: 'Savoury Bake',
+        imageId: 'savoury-bake',
+        details: 'Baked fresh daily',
+        tags: ['Fresh daily'],
+        variants: [
+          { label: '1 pc', price: 90 },
+          { label: 'Pack of 4', price: 340 }
+        ],
+        description: 'A golden, freshly baked savoury pastry. 100% eggless, no preservatives.'
+      }
     ];
 
     /* =========================================================================
@@ -2443,26 +2975,31 @@
 
     function getEffectivePrice(product, variantIdx) {
       const idx = variantIdx || 0;
-      const raw = (product.variants && product.variants.length)
-        ? (product.variants[idx] ? product.variants[idx].price : product.variants[0].price)
-        : product.price;
-      if (raw !== null && raw !== undefined) return { price: raw, isDemo: false };
+      const hasVariants = Boolean(product.variants && product.variants.length);
+      const variant = hasVariants ? (product.variants[idx] || product.variants[0]) : null;
+      const raw = variant ? variant.price : product.price;
+      const approx = variant ? Boolean(variant.approx) : Boolean(product.approx);
+      if (raw !== null && raw !== undefined) return { price: raw, isDemo: false, approx: approx };
       if (IS_DEMO_URL) {
         const base = CONFIG.DEMO_PRICE_BY_CATEGORY[product.category] || 100;
         const val = idx > 0 ? Math.round(base * 1.9) : base;
-        return { price: val, isDemo: true };
+        return { price: val, isDemo: true, approx: false };
       }
-      return { price: null, isDemo: false };
+      return { price: null, isDemo: false, approx: false };
     }
 
     function formatProductPriceLabel(product, variantIdx, useFromForVariants) {
       const hasVariants = Boolean(product.variants && product.variants.length);
       const info = getEffectivePrice(product, variantIdx || 0);
-      if (info.price === null) return { text: 'Price on request', isRequest: true, isDemo: false, price: null };
-      let txt = formatRs(info.price);
-      if (useFromForVariants && hasVariants) txt = 'from ' + txt;
-      else if (product.approx && !info.isDemo) txt = 'around ' + txt;
-      return { text: txt, isRequest: false, isDemo: info.isDemo, price: info.price };
+      if (info.price === null) {
+        return { text: 'Price on request', priceText: 'Price on request', isApprox: false, isRequest: true, isDemo: false, price: null };
+      }
+      const basePrice = formatRs(info.price);
+      const isApprox = Boolean(info.approx && !info.isDemo && !useFromForVariants);
+      let txt = basePrice;
+      if (useFromForVariants && hasVariants) txt = 'from ' + basePrice;
+      else if (isApprox) txt = 'around ' + basePrice;
+      return { text: txt, priceText: basePrice, isApprox: isApprox, isRequest: false, isDemo: info.isDemo, price: info.price };
     }
 
     function waPriceAskUrl(productName) {
@@ -2482,7 +3019,7 @@
       return '<svg viewBox="0 0 48 48" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 29c0-9 7-15 16-15s16 6 16 15c0 4-3 6-7 6H15c-4 0-7-2-7-6z"/><path d="M17 17l3 7M24 15l3 8M31 17l2 6"/></svg>';
     }
 
-    // Try assets/<imageId>.webp -> assets/<imageId>.png -> built-in placeholder
+    // Try assets/<imageId>.webp -> assets/<imageId>.png -> built-in square icon placeholder
     function mountProductImage(container, product, compactThumb) {
       container.innerHTML = '';
       const img = document.createElement('img');
@@ -2496,9 +3033,11 @@
           triedPng = true;
           img.src = 'assets/' + product.imageId + '.png';
         } else {
-          container.innerHTML = compactThumb
-            ? '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--ink-75);">' + bakeryIconSvg(product.category) + '</div>'
-            : '<div class="img-placeholder">' + bakeryIconSvg(product.category) + '<span>' + escHtml(product.name) + '</span></div>';
+          container.innerHTML =
+            '<div class="img-placeholder' + (compactThumb ? ' is-compact' : '') + '" role="img" aria-label="' + escHtml(product.name + ' illustration') + '">' +
+              bakeryIconSvg(product.category) +
+              '<span class="sr-only">' + escHtml(product.name) + '</span>' +
+            '</div>';
         }
       };
       container.appendChild(img);
@@ -2562,6 +3101,7 @@
     const menuSubtitle = document.getElementById('menuSubtitle');
     const menuCount = document.getElementById('menuCount');
     const productGrid = document.getElementById('productGrid');
+    const menuCakesNote = document.getElementById('menuCakesNote');
     const navCartBtn = document.getElementById('openCartBtn');
     const navCartBadge = document.getElementById('navCartBadge');
     const navPointsCount = document.getElementById('navPointsCount');
@@ -3329,8 +3869,9 @@
     let menuObserver = null;
 
     function attachMagnetic(btn) {
-      if (prefersReduced || !window.matchMedia('(hover: hover)').matches) return;
+      if (prefersReduced || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
       btn.addEventListener('pointermove', function (e) {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
         const r = btn.getBoundingClientRect();
         const dx = ((e.clientX - (r.left + r.width / 2)) / (r.width / 2)) * 8;
         const dy = ((e.clientY - (r.top + r.height / 2)) / (r.height / 2)) * 8;
@@ -3342,8 +3883,9 @@
     }
 
     function attachCardTilt(card, mediaEl) {
-      if (prefersReduced || !window.matchMedia('(hover: hover)').matches) return;
+      if (prefersReduced || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
       card.addEventListener('pointermove', function (e) {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
         const img = mediaEl.querySelector('img');
         if (!img) return;
         const r = card.getBoundingClientRect();
@@ -3370,25 +3912,28 @@
       media.addEventListener('click', function () { openQuickView(product.id); });
       card.appendChild(media);
 
-      // Tags: 100% Eggless + up to 2 tags
+      const content = document.createElement('div');
+      content.className = 'card-content';
+
+      // Tags: 100% Eggless + up to 2 tags (CSS trims to 1 extra tag on phones)
       const tagsRow = document.createElement('div');
       tagsRow.className = 'card-tags';
       const extraTags = (product.tags || []).slice(0, 2);
       tagsRow.innerHTML = '<span class="card-tag is-eggless">100% Eggless</span>' +
         extraTags.map(function (t) { return '<span class="card-tag">' + escHtml(t) + '</span>'; }).join('');
-      card.appendChild(tagsRow);
+      content.appendChild(tagsRow);
 
       const title = document.createElement('h3');
       title.className = 'card-name';
       title.textContent = product.name;
       title.addEventListener('click', function () { openQuickView(product.id); });
-      card.appendChild(title);
+      content.appendChild(title);
 
-      if (product.details) {
-        const det = document.createElement('p');
-        det.className = 'card-details';
-        det.textContent = product.details;
-        card.appendChild(det);
+      if (product.description) {
+        const desc = document.createElement('p');
+        desc.className = 'card-desc';
+        desc.textContent = product.description;
+        content.appendChild(desc);
       }
 
       if (product.variants && product.variants.length) {
@@ -3405,12 +3950,14 @@
           });
           vRow.appendChild(b);
         });
-        card.appendChild(vRow);
+        content.appendChild(vRow);
       }
 
       const priceRow = document.createElement('div');
       priceRow.className = 'card-price-row';
-      card.appendChild(priceRow);
+      content.appendChild(priceRow);
+
+      card.appendChild(content);
 
       const actionsRow = document.createElement('div');
       actionsRow.className = 'card-actions';
@@ -3438,7 +3985,9 @@
         return;
       }
 
-      priceRow.innerHTML = '<span class="card-price">' + escHtml(info.text) + '</span>' +
+      priceRow.innerHTML =
+        '<span class="card-price">' + escHtml(info.priceText) + '</span>' +
+        (info.isApprox ? '<span class="price-approx">around</span>' : '') +
         (info.isDemo ? '<span class="demo-price-note">Sample</span>' : '');
 
       const qtyInCart = getCartItemQty(product.id, vIdx);
@@ -3511,6 +4060,7 @@
         menuSubtitle.textContent = cat.subtitle;
         menuCount.textContent = items.length + ' items';
         productGrid.innerHTML = '';
+        if (menuCakesNote) menuCakesNote.hidden = (cat.key !== 'cakes');
 
         const needReveal = forceAnimate || !revealedCategories[cat.key];
         items.forEach(function (prod, i) {
@@ -3597,7 +4147,11 @@
                 }).join('') + '</div>'
               : '') +
             '<div class="qv-price">' +
-              (info.isRequest ? '<span class="price-request-badge">Price on request</span>' : escHtml(info.text) + (info.isDemo ? ' <span class="demo-price-note">Sample</span>' : '')) +
+              (info.isRequest
+                ? '<span class="price-request-badge">Price on request</span>'
+                : '<span>' + escHtml(info.priceText) + '</span>' +
+                  (info.isApprox ? '<span class="price-approx">around</span>' : '') +
+                  (info.isDemo ? '<span class="demo-price-note">Sample</span>' : '')) +
             '</div>' +
             '<div class="qv-controls" id="qvControls"></div>' +
           '</div>';
@@ -4114,7 +4668,7 @@
           '<div class="cart-thumb"></div>' +
           '<div>' +
             '<div class="cart-line-name">' + escHtml(item.name) + '</div>' +
-            (item.variantLabel ? '<div class="cart-line-var">' + escHtml(item.variantLabel) + '</div>' : '') +
+            '<div class="cart-line-var">' + (item.variantLabel ? escHtml(item.variantLabel) + ' · ' : '') + formatRs(item.unitPrice) + '</div>' +
             '<div class="cart-line-meta">' +
               '<div class="mini-stepper">' +
                 '<button type="button" class="c-dec" aria-label="Decrease quantity">−</button>' +
@@ -4262,8 +4816,9 @@
           '</button>' +
           '<div class="summary-body">' +
             cart.map(function (it) {
+              const varPart = it.variantLabel ? escHtml(it.variantLabel) + ' · ' + formatRs(it.unitPrice) : formatRs(it.unitPrice);
               return '<div style="display:flex;justify-content:space-between;gap:0.5rem;font-size:0.84rem;margin-bottom:0.4rem;">' +
-                '<span>' + escHtml(it.name) + (it.variantLabel ? ' (' + escHtml(it.variantLabel) + ')' : '') + ' × ' + it.qty + '</span>' +
+                '<span>' + escHtml(it.name) + ' (' + varPart + ') × ' + it.qty + '</span>' +
                 '<strong>' + formatRs(it.unitPrice * it.qty) + '</strong>' +
               '</div>';
             }).join('') +
