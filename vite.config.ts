@@ -27,6 +27,22 @@ export default defineConfig(() => {
           }
         },
       },
+      // Copies the root-level assets/ folder (product photos, logo) into dist/assets
+      // so the same folder works for GitHub Pages (served as-is) and for Vite/Vercel builds.
+      {
+        name: 'copy-root-assets',
+        apply: 'build',
+        closeBundle(error?: Error): void {
+          if (error) {
+            return;
+          }
+          const distDir = path.resolve(__dirname, 'dist');
+          const rootAssets = path.resolve(__dirname, 'assets');
+          if (fs.existsSync(distDir) && fs.existsSync(rootAssets)) {
+            fs.cpSync(rootAssets, path.resolve(distDir, 'assets'), {recursive: true, force: true});
+          }
+        },
+      },
     ],
     resolve: {
       alias: {

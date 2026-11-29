@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Cynosure Bakery logo badge">
+  <!-- Warm cream circular sticker base -->
+  <circle cx="100" cy="100" r="98" fill="#FAF6EA"/>
+  <!-- Double copper border rings -->
+  <circle cx="100" cy="100" r="90.5" fill="none" stroke="#B6602E" stroke-width="4.2"/>
+  <circle cx="100" cy="100" r="83.5" fill="none" stroke="#B6602E" stroke-width="2.2"/>
+
+  <!-- Golden wheat stalk arcing up-right -->
+  <g fill="#E29124" stroke="#E29124" stroke-linecap="round">
+    <path d="M56 106 Q62 72 86 44" fill="none" stroke-width="2.1"/>
+    <!-- Left grains -->
+    <ellipse cx="60.5" cy="76" rx="4.2" ry="8.5" transform="rotate(-22 60.5 76)"/>
+    <ellipse cx="64.5" cy="64" rx="4.1" ry="8.2" transform="rotate(-16 64.5 64)"/>
+    <ellipse cx="70.5" cy="53" rx="3.8" ry="7.6" transform="rotate(-8 70.5 53)"/>
+    <ellipse cx="78" cy="43" rx="3.4" ry="6.8" transform="rotate(2 78 43)"/>
+    <!-- Right grains -->
+    <ellipse cx="69.5" cy="79" rx="4.2" ry="8.5" transform="rotate(42 69.5 79)"/>
+    <ellipse cx="74" cy="68" rx="4.1" ry="8.2" transform="rotate(46 74 68)"/>
+    <ellipse cx="79.5" cy="58" rx="3.8" ry="7.6" transform="rotate(50 79.5 58)"/>
+    <ellipse cx="86" cy="49" rx="3.4" ry="6.8" transform="rotate(55 86 49)"/>
+    <!-- Tip grain -->
+    <ellipse cx="87.5" cy="36.5" rx="3.2" ry="6.6" transform="rotate(34 87.5 36.5)"/>
+    <!-- Delicate wheat awns -->
+    <path d="M89 30 L96 23 M82 36 L88 28 M92 43 L100 37" fill="none" stroke-width="1.1"/>
+  </g>
+
+  <!-- Artisan scored bread loaf -->
+  <g transform="translate(112 72) rotate(-14)">
+    <path d="M-34 8 C-36 -10 -18 -21 2 -21 C22 -21 36 -9 34 7 C32 18 14 21 -4 20 C-22 19 -33 16 -34 8 Z" fill="#B84B14"/>
+    <!-- Three diagonal score cuts -->
+    <path d="M-15 -17 C-12 -9 -8 -2 -5 4" fill="none" stroke="#FAF6EA" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M0 -19 C3 -10 6 -3 9 3" fill="none" stroke="#FAF6EA" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M15 -16 C17 -9 20 -3 22 2" fill="none" stroke="#FAF6EA" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Cynosure script wordmark -->
+  <text x="100" y="121" text-anchor="middle" transform="rotate(-14 100 116)"
+        font-family="'Kaushan Script', 'Brush Script MT', cursive"
+        font-size="40" font-weight="400" fill="#B85F2D" letter-spacing="0.5">Cynosure</text>
+
+  <!-- Tilted wooden rolling pin -->
+  <g transform="translate(110 132) rotate(-15)">
+    <!-- Left handle -->
+    <rect x="-46" y="-2.6" width="12" height="5.2" rx="2.6" fill="#BA602C"/>
+    <!-- Right handle -->
+    <rect x="34" y="-2.6" width="12" height="5.2" rx="2.6" fill="#BA602C"/>
+    <!-- Pin body -->
+    <rect x="-34" y="-5.6" width="68" height="11.2" rx="4.5" fill="#B85925"/>
+    <!-- Subtle highlight stripe -->
+    <line x1="-28" y1="-2" x2="28" y2="-2" stroke="#D98B56" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
+  </g>
+
+  <!-- BAKERY subtitle -->
+  <text x="135" y="156" text-anchor="middle"
+        font-family="'Poppins', system-ui, sans-serif"
+        font-size="13.5" font-weight="600" fill="#B35927" letter-spacing="3.5">BAKERY</text>
+</svg>
