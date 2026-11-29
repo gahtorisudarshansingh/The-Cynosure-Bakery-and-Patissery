@@ -1481,6 +1481,529 @@
       .menu-cakes-note {
         font-size: 0.8rem;
       }
+
+      .product-card:not(.custom-cake-card) .card-rating {
+        margin-top: 0.24rem;
+        font-size: 0.74rem;
+        gap: 0.26rem;
+      }
+
+      .product-card:not(.custom-cake-card) .star-bar {
+        font-size: 0.78rem;
+      }
+    }
+
+    /* Category highlight badges (Bestseller / New Arrival / City Special) */
+    .card-tag.is-bestseller {
+      background: rgba(147, 15, 53, 0.13);
+      color: var(--crimson);
+      font-weight: 700;
+    }
+
+    .card-tag.is-new-arrival {
+      background: rgba(26, 118, 66, 0.14);
+      color: #165B34;
+      font-weight: 700;
+    }
+
+    .card-tag.is-city-special {
+      background: rgba(230, 180, 80, 0.36);
+      color: var(--ink);
+      font-weight: 700;
+      box-shadow: inset 0 0 0 1px rgba(173, 116, 12, 0.35);
+    }
+
+    .first-order-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.85rem;
+      border-radius: 999px;
+      background: var(--cream);
+      color: var(--crimson);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-shadow: none;
+      box-shadow: 0 4px 12px rgba(43, 7, 18, 0.14);
+    }
+
+    .first-order-chip[hidden] { display: none; }
+
+    /* Product card star rating row */
+    .card-rating {
+      margin-top: 0.34rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      font-size: 0.8rem;
+      line-height: 1.2;
+      color: var(--ink);
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+      align-self: flex-start;
+    }
+
+    .card-rating:hover .rating-count {
+      text-decoration: underline;
+      color: var(--crimson);
+    }
+
+    .star-bar {
+      position: relative;
+      display: inline-block;
+      font-size: 0.88rem;
+      line-height: 1;
+      letter-spacing: 1px;
+      color: rgba(43, 7, 18, 0.18);
+      user-select: none;
+    }
+
+    .star-bar-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      overflow: hidden;
+      white-space: nowrap;
+      color: #D98A16;
+    }
+
+    .rating-avg {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .rating-count {
+      color: var(--ink-55);
+      font-weight: 500;
+    }
+
+    /* First-order 15% discount banner in cart/checkout */
+    .first-order-banner {
+      margin-bottom: 0.9rem;
+      padding: 0.72rem 0.9rem;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(230, 180, 80, 0.28), rgba(147, 15, 53, 0.09));
+      border: 1px solid rgba(147, 15, 53, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      font-size: 0.84rem;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .first-order-banner strong { color: var(--crimson); }
+
+    .first-order-pill-tag {
+      flex-shrink: 0;
+      padding: 0.22rem 0.58rem;
+      border-radius: 999px;
+      background: var(--crimson);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    /* Quick View Amazon-style rating summary & per-item reviews */
+    .qv-rating-jump {
+      margin-top: 0.45rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: none;
+      border: none;
+      padding: 0.15rem 0;
+      font-size: 0.86rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .qv-rating-jump:hover .rating-count {
+      color: var(--crimson);
+      text-decoration: underline;
+    }
+
+    .qv-reviews {
+      margin-top: 1.5rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--ink-15);
+    }
+
+    .qv-reviews-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .qv-reviews-head h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .qv-rev-summary {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 1.15rem;
+      align-items: center;
+      padding: 1rem;
+      border-radius: 18px;
+      background: #FFFFFF;
+      border: 1px solid var(--ink-15);
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 560px) {
+      .qv-rev-summary {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+      }
+    }
+
+    .qv-rev-big {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.25rem;
+    }
+
+    .qv-rev-score {
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .qv-rev-big .star-bar { font-size: 1.05rem; }
+    .qv-rev-sub { font-size: 0.78rem; color: var(--ink-55); }
+
+    .qv-rev-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 0.36rem;
+    }
+
+    .qv-rev-bar-row {
+      display: grid;
+      grid-template-columns: 44px 1fr 34px;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.76rem;
+      color: var(--ink-75);
+    }
+
+    .qv-rev-bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(43, 7, 18, 0.08);
+      overflow: hidden;
+    }
+
+    .qv-rev-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: #D98A16;
+      transition: width 280ms var(--ease-out);
+    }
+
+    .qv-rev-form {
+      padding: 1rem;
+      border-radius: 18px;
+      background: var(--cream-soft);
+      border: 1px solid var(--ink-15);
+      margin-bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .qv-rev-form[hidden] { display: none; }
+
+    .qv-star-picker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .qv-star-pick-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--ink-15);
+      background: #FFFFFF;
+      color: rgba(43, 7, 18, 0.24);
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .qv-star-pick-btn.is-lit {
+      color: #D98A16;
+      border-color: rgba(217, 138, 22, 0.45);
+      background: rgba(230, 180, 80, 0.16);
+    }
+
+    .qv-rev-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+
+    @media (max-width: 520px) {
+      .qv-rev-form-grid { grid-template-columns: 1fr; }
+    }
+
+    .qv-rev-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .qv-rev-card {
+      padding: 0.9rem 1rem;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 1px solid var(--ink-15);
+    }
+
+    .qv-rev-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .qv-rev-author {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .qv-rev-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(147, 15, 53, 0.12);
+      color: var(--crimson);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .qv-rev-name {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .qv-rev-meta {
+      font-size: 0.73rem;
+      color: var(--ink-55);
+    }
+
+    .qv-rev-rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .qv-rev-text {
+      margin: 0.5rem 0 0;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: var(--ink-75);
+    }
+
+    /* ================= CUSTOMER REVIEWS SLIDER SECTION (BELOW MENU) ================= */
+    .reviews-section {
+      position: relative;
+      z-index: 5;
+      background: var(--cream);
+      color: var(--ink);
+      padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 4vw, 2.5rem);
+      overflow: hidden;
+    }
+
+    .reviews-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .reviews-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+    }
+
+    .reviews-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.78rem;
+      border-radius: 999px;
+      background: rgba(230, 180, 80, 0.28);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+
+    .reviews-kicker .star-char { color: #C97D0C; }
+
+    .reviews-title {
+      margin: 0;
+      font-weight: 700;
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .reviews-sub {
+      margin: 0.45rem 0 0;
+      font-size: 0.95rem;
+      color: var(--ink-75);
+      max-width: 52ch;
+    }
+
+    .reviews-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    .reviews-nav-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink-15);
+      background: #FFFFFF;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(43, 7, 18, 0.08);
+      transition: background-color 180ms ease, color 180ms ease, transform 180ms var(--spring), border-color 180ms ease;
+    }
+
+    .reviews-nav-btn:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--cream);
+      transform: scale(1.06);
+    }
+
+    .reviews-nav-btn:active { transform: scale(0.95); }
+
+    .reviews-track {
+      display: flex;
+      gap: 1.1rem;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+      padding: 0.25rem 0.15rem 0.65rem;
+      cursor: grab;
+    }
+
+    .reviews-track::-webkit-scrollbar { display: none; }
+    .reviews-track.is-dragging {
+      scroll-behavior: auto;
+      scroll-snap-type: none;
+      cursor: grabbing;
+      user-select: none;
+    }
+
+    .review-slide-card {
+      flex: 0 0 min(340px, 84vw);
+      scroll-snap-align: start;
+      background: #FFFFFF;
+      border: 1px solid var(--ink-15);
+      border-radius: 24px;
+      padding: 1.25rem;
+      box-shadow: 0 10px 24px rgba(43, 7, 18, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .review-slide-stars {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .review-slide-score {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .review-slide-quote {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--ink);
+      flex: 1;
+    }
+
+    .review-slide-prod {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.26rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(147, 15, 53, 0.2);
+      background: rgba(147, 15, 53, 0.06);
+      color: var(--crimson);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .review-slide-prod:hover {
+      background: var(--crimson);
+      color: #FFFFFF;
+    }
+
+    .review-slide-foot {
+      padding-top: 0.7rem;
+      border-top: 1px solid var(--ink-15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
     }
 
     /* ================= FOOTER ================= */
@@ -2823,10 +3346,33 @@
             <span aria-hidden="true">·</span>
             <span class="menu-count" id="menuCount">6 items</span>
             <span class="eggless-gold-chip">100% eggless</span>
+            <span class="first-order-chip" id="menuFirstOrderChip">First order: 15% off</span>
           </div>
         </div>
         <div class="product-grid" id="productGrid"></div>
         <p class="menu-cakes-note" id="menuCakesNote" hidden>Custom designs, toppings and photo cakes may change the price. Message us on WhatsApp to confirm.</p>
+      </div>
+    </section>
+
+    <!-- CUSTOMER REVIEWS SLIDER SECTION -->
+    <section class="reviews-section" id="reviewsSection" aria-label="Customer reviews">
+      <div class="reviews-container">
+        <div class="reviews-head">
+          <div>
+            <div class="reviews-kicker" id="reviewsOverallBadge"><span class="star-char" aria-hidden="true">★</span> 4.9 · Customer Reviews</div>
+            <h2 class="reviews-title">What Jalandhar Says</h2>
+            <p class="reviews-sub">Real ratings and reviews on each bake. Tap any item below to see its full rating breakdown or leave your own review.</p>
+          </div>
+          <div class="reviews-nav">
+            <button type="button" class="reviews-nav-btn" id="revPrevBtn" aria-label="Slide reviews left">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="reviews-nav-btn" id="revNextBtn" aria-label="Slide reviews right">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="reviews-track" id="reviewsTrack" role="region" aria-label="Sliding customer reviews"></div>
       </div>
     </section>
   </main>
@@ -2941,12 +3487,14 @@
       PINCODE_PREFIX: '144', // Jalandhar pincode prefix for delivery validation
       TIME_SLOTS: ['Morning', 'Afternoon', 'Evening'], // client to confirm slot timings
       CAKE_LEAD_DAYS: 1, // ASSUMPTION: earliest date for orders containing a cake (days ahead)
+      FIRST_ORDER_DISCOUNT_PERCENT: 15, // Automatic % off subtotal for first-time buyers before checkout
       FSSAI_NO: '', // client to provide; the footer shows it only when set
       DEMO_PRICE_BY_CATEGORY: { breads: 90, cakes: 650, desserts: 120, savoury: 110 } // used ONLY with ?demo=1
     };
 
     // Gallery photos: every product has an `images` array with at least 4 slots.
     // Drop files named assets/<id>.webp, .png, or .jpg (e.g. sourdough-boule-2.png) and they load automatically.
+    // Category highlight badges: `badge` is 'Bestseller', 'New Arrival', or 'City Special'.
     const PRODUCTS = [
       // BREADS
       {
@@ -2955,6 +3503,7 @@
         name: 'Slow-Fermented Sourdough',
         imageId: 'sourdough-boule',
         images: ['sourdough-boule', 'sourdough-boule-2', 'sourdough-boule-3', 'sourdough-boule-4'],
+        badge: 'City Special',
         details: '45% whole wheat · slow-fermented',
         tags: ['Fresh daily'],
         variants: [
@@ -2969,6 +3518,7 @@
         name: 'Whole Wheat Brown Bread',
         imageId: 'bread-bag-logo',
         images: ['bread-bag-logo', 'bread-bag-logo-2', 'bread-bag-logo-3', 'bread-bag-logo-4'],
+        badge: 'Bestseller',
         details: '100% whole wheat · sliced',
         tags: ['Fresh daily'],
         variants: [
@@ -2983,6 +3533,7 @@
         name: 'Seeded Loaf',
         imageId: 'bread-seeded-loaf',
         images: ['bread-seeded-loaf', 'bread-seeded-loaf-2', 'bread-seeded-loaf-3', 'bread-seeded-loaf-4'],
+        badge: 'Bestseller',
         details: 'Sliced · baked fresh daily',
         tags: ['Fresh daily'],
         variants: [
@@ -2997,6 +3548,7 @@
         name: 'Milk Bread',
         imageId: 'milk-bread',
         images: ['milk-bread', 'milk-bread-2', 'milk-bread-3', 'milk-bread-4'],
+        badge: 'City Special',
         details: 'Baked fresh daily',
         tags: ['Fresh daily'],
         variants: [
@@ -3011,6 +3563,7 @@
         name: 'Pistachio Bun',
         imageId: 'pistachio-bun',
         images: ['pistachio-bun', 'pistachio-bun-2', 'pistachio-bun-3', 'pistachio-bun-4'],
+        badge: 'New Arrival',
         details: 'Baked fresh daily',
         tags: ['Fresh daily'],
         variants: [
@@ -3025,6 +3578,7 @@
         name: 'Butter Croissant',
         imageId: 'croissant',
         images: ['croissant', 'croissant-2', 'croissant-3', 'croissant-4'],
+        badge: 'New Arrival',
         details: 'Baked fresh daily',
         tags: ['Fresh daily'],
         variants: [
@@ -3041,6 +3595,7 @@
         name: 'Blueberry & Lemon Cake',
         imageId: 'cake-blueberry',
         images: ['cake-blueberry', 'cake-blueberry-2', 'cake-blueberry-3', 'cake-blueberry-4'],
+        badge: 'Bestseller',
         details: '100% eggless · made to order',
         tags: ['Made to order'],
         variants: [
@@ -3055,6 +3610,7 @@
         name: 'Kiwi & Pomegranate Cake',
         imageId: 'cake-kiwi-pomegranate',
         images: ['cake-kiwi-pomegranate', 'cake-kiwi-pomegranate-2', 'cake-kiwi-pomegranate-3', 'cake-kiwi-pomegranate-4'],
+        badge: 'City Special',
         details: '100% eggless · made to order',
         tags: ['Made to order'],
         variants: [
@@ -3069,6 +3625,7 @@
         name: 'Mango & Orange Cake',
         imageId: 'cake-mango',
         images: ['cake-mango', 'cake-mango-2', 'cake-mango-3', 'cake-mango-4'],
+        badge: 'City Special',
         details: '100% eggless · made to order',
         tags: ['Made to order'],
         variants: [
@@ -3083,6 +3640,7 @@
         name: 'White Floral Rosette Cake',
         imageId: 'cake-white-rosette',
         images: ['cake-white-rosette', 'cake-white-rosette-2', 'cake-white-rosette-3', 'cake-white-rosette-4'],
+        badge: 'Bestseller',
         details: '100% eggless · made to order',
         tags: ['Made to order'],
         variants: [
@@ -3097,6 +3655,7 @@
         name: 'Caramel & Nut Cake',
         imageId: 'cake-caramel-nut',
         images: ['cake-caramel-nut', 'cake-caramel-nut-2', 'cake-caramel-nut-3', 'cake-caramel-nut-4'],
+        badge: 'Bestseller',
         details: '100% eggless · made to order',
         tags: ['Made to order'],
         variants: [
@@ -3111,6 +3670,7 @@
         name: 'Chocolate Truffle Cake',
         imageId: 'cake-chocolate-truffle',
         images: ['cake-chocolate-truffle', 'cake-chocolate-truffle-2', 'cake-chocolate-truffle-3', 'cake-chocolate-truffle-4'],
+        badge: 'New Arrival',
         details: 'Callebaut Belgian chocolate · made to order',
         tags: ['Made to order', 'Belgian chocolate'],
         variants: [
@@ -3125,6 +3685,7 @@
         name: 'New York Baked Cheesecake',
         imageId: 'cheesecake-ny',
         images: ['cheesecake-ny', 'cheesecake-ny-2', 'cheesecake-ny-3', 'cheesecake-ny-4'],
+        badge: 'New Arrival',
         details: '100% eggless · made to order',
         tags: ['Made to order'],
         variants: [
@@ -3142,6 +3703,7 @@
         name: 'Fudgy Brownie',
         imageId: 'brownie-slice',
         images: ['brownie-slice', 'brownie-slice-2', 'brownie-slice-3', 'brownie-slice-4'],
+        badge: 'Bestseller',
         details: 'Made with Callebaut Belgian chocolate',
         tags: ['Belgian chocolate'],
         variants: [
@@ -3157,6 +3719,7 @@
         name: 'Glazed Chocolate Donut',
         imageId: 'donut-glazed',
         images: ['donut-glazed', 'donut-glazed-2', 'donut-glazed-3', 'donut-glazed-4'],
+        badge: 'Bestseller',
         details: '100% eggless',
         tags: ['Fresh daily'],
         variants: [
@@ -3171,6 +3734,7 @@
         name: 'Dessert Jar',
         imageId: 'dessert-jar-logo',
         images: ['dessert-jar-logo', 'dessert-jar-logo-2', 'dessert-jar-logo-3', 'dessert-jar-logo-4'],
+        badge: 'City Special',
         details: '100% eggless · layered fresh',
         tags: ['Made to order'],
         variants: [
@@ -3185,6 +3749,7 @@
         name: 'Fruit Tartlet',
         imageId: 'tartlet-fruit',
         images: ['tartlet-fruit', 'tartlet-fruit-2', 'tartlet-fruit-3', 'tartlet-fruit-4'],
+        badge: 'New Arrival',
         details: 'Fresh fruit topping',
         tags: ['Fresh daily'],
         variants: [
@@ -3199,6 +3764,7 @@
         name: 'French Madeleines',
         imageId: 'madeleines',
         images: ['madeleines', 'madeleines-2', 'madeleines-3', 'madeleines-4'],
+        badge: 'New Arrival',
         details: '100% eggless · fresh batch',
         tags: ['Fresh daily'],
         variants: [
@@ -3213,6 +3779,7 @@
         name: 'Cold Cheesecake',
         imageId: 'cheesecake-cold',
         images: ['cheesecake-cold', 'cheesecake-cold-2', 'cheesecake-cold-3', 'cheesecake-cold-4'],
+        badge: 'City Special',
         details: '100% eggless · chilled dessert',
         tags: ['Made to order'],
         variants: [
@@ -3229,6 +3796,7 @@
         name: 'Veg Focaccia',
         imageId: 'focaccia-veg',
         images: ['focaccia-veg', 'focaccia-veg-2', 'focaccia-veg-3', 'focaccia-veg-4'],
+        badge: 'Bestseller',
         details: 'Baked fresh daily',
         tags: ['Fresh daily'],
         variants: [
@@ -3243,6 +3811,7 @@
         name: 'Stuffed Cheese Garlic Bread',
         imageId: 'cheese-garlic-bread',
         images: ['cheese-garlic-bread', 'cheese-garlic-bread-2', 'cheese-garlic-bread-3', 'cheese-garlic-bread-4'],
+        badge: 'City Special',
         details: 'Baked fresh daily',
         tags: ['Fresh daily'],
         variants: [
@@ -3257,6 +3826,7 @@
         name: 'Stuffed Mini Buns',
         imageId: 'bun-stuffed',
         images: ['bun-stuffed', 'bun-stuffed-2', 'bun-stuffed-3', 'bun-stuffed-4'],
+        badge: 'Bestseller',
         details: 'Baked fresh daily',
         tags: ['Fresh daily'],
         variants: [
@@ -3271,6 +3841,7 @@
         name: 'Savoury Bake',
         imageId: 'savoury-bake',
         images: ['savoury-bake', 'savoury-bake-2', 'savoury-bake-3', 'savoury-bake-4'],
+        badge: 'New Arrival',
         details: 'Baked fresh daily',
         tags: ['Fresh daily'],
         variants: [
@@ -3280,6 +3851,111 @@
         description: 'A golden, freshly baked savoury pastry. 100% eggless, no preservatives.'
       }
     ];
+
+    // Editable per-product customer reviews (item averages and bottom slider are computed live from these + user submissions)
+    const PRODUCT_REVIEWS_SEED = {
+      'sourdough': [
+        { author: 'Harpreet K.', area: 'Model Town', rating: 5, date: '18 Nov 2026', text: 'Crackling golden crust and airy, tangy crumb. Easily the finest slow-fermented sourdough in Jalandhar.' },
+        { author: 'Rohan S.', area: 'Ramneek Avenue', rating: 5, date: '10 Nov 2026', text: 'Toasts beautifully for breakfast and stays fresh without any preservatives.' },
+        { author: 'Meenakshi B.', area: 'Pathankot Bypass', rating: 4, date: '02 Nov 2026', text: 'Lovely flavour and balanced whole-wheat bite. The 800 g loaf is great value for our family.' }
+      ],
+      'brown-bread': [
+        { author: 'Gurpreet M.', area: 'Model Town', rating: 5, date: '21 Nov 2026', text: 'Soft, genuinely 100% whole wheat and smells like real homemade bread. We order two loaves every week.' },
+        { author: 'Ananya V.', area: 'Ramneek Avenue', rating: 5, date: '14 Nov 2026', text: 'So clean and light compared to store-bought bread. Kids love it for school sandwiches.' },
+        { author: 'Vikramjit D.', area: 'Model Town', rating: 4, date: '05 Nov 2026', text: 'Neatly sliced and always delivered fresh from the morning batch.' }
+      ],
+      'seeded-loaf': [
+        { author: 'Simran P.', area: 'Model Town', rating: 5, date: '19 Nov 2026', text: 'Generous crunchy seeds on the crust and super hearty inside. Brilliant with butter or avocado.' },
+        { author: 'Karanbir S.', area: 'Pathankot Bypass', rating: 4, date: '08 Nov 2026', text: 'Great texture and nutty aroma. Tastes fresh even the next morning.' }
+      ],
+      'milk-bread': [
+        { author: 'Neha A.', area: 'Ramneek Avenue', rating: 5, date: '20 Nov 2026', text: 'Cloud-soft crumb and subtly sweet. Makes the best grilled sandwiches and morning toast.' },
+        { author: 'Deepak G.', area: 'Model Town', rating: 5, date: '11 Nov 2026', text: 'Completely eggless yet pillowy soft. Our whole family switched to this loaf.' }
+      ],
+      'pistachio-bun': [
+        { author: 'Jasleen C.', area: 'Model Town', rating: 5, date: '24 Nov 2026', text: 'The pistachio topping tastes super fresh and the bun itself is feather-light.' },
+        { author: 'Amanpreet R.', area: 'Ramneek Avenue', rating: 4, date: '16 Nov 2026', text: 'Tried the pack of 4 with evening tea and they vanished in ten minutes.' }
+      ],
+      'croissant': [
+        { author: 'Tanya M.', area: 'Model Town', rating: 5, date: '23 Nov 2026', text: 'Crisp, buttery, flaky layers — hard to believe it is 100% eggless!' },
+        { author: 'Arjun K.', area: 'Pathankot Bypass', rating: 5, date: '15 Nov 2026', text: 'Warm it for 2 minutes and the aroma fills the kitchen. Worth every rupee.' },
+        { author: 'Ritika S.', area: 'Model Town', rating: 4, date: '04 Nov 2026', text: 'Light and flaky without feeling greasy. Pack of 4 is ideal for weekend brunch.' }
+      ],
+      'blueberry-lemon': [
+        { author: 'Priya S.', area: 'Model Town', rating: 5, date: '22 Nov 2026', text: 'Ordered 1 kg for my mom\'s birthday — bright lemon zest and juicy blueberries, not overly sweet at all.' },
+        { author: 'Maninder K.', area: 'Ramneek Avenue', rating: 5, date: '12 Nov 2026', text: 'Looked stunning on the table and every single guest asked where the eggless cake was from.' },
+        { author: 'Shreya B.', area: 'Model Town', rating: 5, date: '01 Nov 2026', text: 'Super moist sponge and delicate cream rosettes. Zero artificial aftertaste.' }
+      ],
+      'kiwi-pomegranate': [
+        { author: 'Navdeep G.', area: 'Model Town', rating: 5, date: '19 Nov 2026', text: 'So refreshing and unique! Fresh kiwi and pomegranate jewels gave it a lovely crisp finish.' },
+        { author: 'Komal T.', area: 'Pathankot Bypass', rating: 4, date: '07 Nov 2026', text: 'Light cream frosting and super fresh fruit topping. Looked gorgeous for our anniversary.' }
+      ],
+      'mango-orange': [
+        { author: 'Sukhmani J.', area: 'Ramneek Avenue', rating: 5, date: '21 Nov 2026', text: 'The pistachio-crusted sides paired with juicy mango pieces made this an instant family favourite.' },
+        { author: 'Rajeev N.', area: 'Model Town', rating: 5, date: '13 Nov 2026', text: 'Ordered for our parents\' anniversary — rich flavour, super fresh cream, and right on time.' }
+      ],
+      'floral-rosette': [
+        { author: 'Divya K.', area: 'Model Town', rating: 5, date: '17 Nov 2026', text: 'Delicate white rosettes with zesty orange marmalade notes — elegant and delicious.' },
+        { author: 'Parul H.', area: 'Ramneek Avenue', rating: 4, date: '09 Nov 2026', text: 'Clean piping, soft sponge, and balanced sweetness. Great celebration cake.' }
+      ],
+      'caramel-nut': [
+        { author: 'Harman D.', area: 'Model Town', rating: 5, date: '20 Nov 2026', text: 'Silky caramel drizzle with toasted crunchy nuts in every bite. Everyone loved it!' },
+        { author: 'Sonia L.', area: 'Pathankot Bypass', rating: 5, date: '06 Nov 2026', text: 'Rich without being heavy, and 100% eggless so everyone at the party could enjoy it.' }
+      ],
+      'chocolate-truffle': [
+        { author: 'Kabir M.', area: 'Model Town', rating: 5, date: '26 Nov 2026', text: 'You can immediately taste the real Callebaut Belgian chocolate. Smooth, deep, and fudgy.' },
+        { author: 'Aarti S.', area: 'Ramneek Avenue', rating: 5, date: '24 Nov 2026', text: 'Best eggless chocolate truffle cake in Jalandhar. The piped chocolate swirls were heavenly.' },
+        { author: 'Gagan P.', area: 'Model Town', rating: 5, date: '19 Nov 2026', text: 'Zero palm-oil heaviness — pure rich chocolate bliss from first slice to last.' }
+      ],
+      'ny-cheesecake': [
+        { author: 'Mehak R.', area: 'Model Town', rating: 5, date: '25 Nov 2026', text: 'Silky, creamy centre and crisp biscuit base. Tried a slice first and ordered 500 g the next day.' },
+        { author: 'Varun K.', area: 'Ramneek Avenue', rating: 4, date: '15 Nov 2026', text: 'Authentic baked texture and cleanly eggless. Pairs wonderfully with black coffee.' }
+      ],
+      'brownie': [
+        { author: 'Ishita B.', area: 'Model Town', rating: 5, date: '25 Nov 2026', text: 'Gooey, dense, and loaded with real Belgian chocolate flavour. Box of 6 is a must-order!' },
+        { author: 'Sahil V.', area: 'Ramneek Avenue', rating: 5, date: '18 Nov 2026', text: 'Warm it for 15 seconds with vanilla ice cream — unbeatable dessert.' },
+        { author: 'Nandini G.', area: 'Pathankot Bypass', rating: 5, date: '09 Nov 2026', text: 'Not cakey at all — properly fudgy with that shiny crackly top.' }
+      ],
+      'donut': [
+        { author: 'Riya P.', area: 'Model Town', rating: 5, date: '22 Nov 2026', text: 'Pillowy soft eggless dough with glossy rich chocolate glaze. My kids ask for the box of 4 every Sunday.' },
+        { author: 'Tarun S.', area: 'Ramneek Avenue', rating: 4, date: '11 Nov 2026', text: 'Fresh, fluffy, and the crunchy topping adds a great contrast.' }
+      ],
+      'dessert-jar': [
+        { author: 'Pallavi M.', area: 'Model Town', rating: 5, date: '23 Nov 2026', text: 'Both Tiramisu and Tres Leches jars are super creamy and neatly packed — perfect for gifting.' },
+        { author: 'Siddharth K.', area: 'Pathankot Bypass', rating: 5, date: '14 Nov 2026', text: 'The Tiramisu jar has a bold coffee kick and velvety layers. Love the portion size.' },
+        { author: 'Roshni A.', area: 'Ramneek Avenue', rating: 4, date: '03 Nov 2026', text: 'Tres Leches stayed moist and chilled on delivery. Super convenient dessert.' }
+      ],
+      'fruit-tart': [
+        { author: 'Anjali S.', area: 'Model Town', rating: 5, date: '24 Nov 2026', text: 'Buttery crisp shell and colourful fresh fruit on top — looks like a Parisian patisserie piece.' },
+        { author: 'Prabhjot K.', area: 'Ramneek Avenue', rating: 4, date: '16 Nov 2026', text: 'Not too sweet, super fresh cream custard, and the box of 4 made a lovely host gift.' }
+      ],
+      'madeleines': [
+        { author: 'Drishti C.', area: 'Model Town', rating: 5, date: '23 Nov 2026', text: 'Tender golden shells with delicate edges — rare to find freshly baked eggless madeleines here.' },
+        { author: 'Nikhil B.', area: 'Ramneek Avenue', rating: 5, date: '15 Nov 2026', text: 'Light, buttery, and ideal alongside afternoon chai or espresso.' }
+      ],
+      'cold-cheesecake': [
+        { author: 'Kriti V.', area: 'Model Town', rating: 5, date: '20 Nov 2026', text: 'Velvety, melt-in-the-mouth chilled cheesecake. Super light after dinner.' },
+        { author: 'Mayank G.', area: 'Pathankot Bypass', rating: 5, date: '12 Nov 2026', text: 'Clean dairy taste and great balance of tang and sweetness.' }
+      ],
+      'focaccia-veg': [
+        { author: 'Mandeep S.', area: 'Model Town', rating: 5, date: '25 Nov 2026', text: 'Soft, pillowy focaccia loaded with roasted veggies, herbs, and creamy drizzle. Full slab feeds 4 easily!' },
+        { author: 'Richa K.', area: 'Ramneek Avenue', rating: 5, date: '17 Nov 2026', text: 'Warm, aromatic, and crisp on the bottom. Our go-to savoury order for weekend get-togethers.' },
+        { author: 'Yashwant P.', area: 'Pathankot Bypass', rating: 4, date: '08 Nov 2026', text: 'Great herb flavour and generous toppings — tastes straight out of the oven.' }
+      ],
+      'cheese-garlic': [
+        { author: 'Aakash D.', area: 'Model Town', rating: 5, date: '22 Nov 2026', text: 'Generous gooey cheese stuffing and fragrant roasted garlic. Way better than chain pizzerias.' },
+        { author: 'Sumanpreet K.', area: 'Ramneek Avenue', rating: 5, date: '13 Nov 2026', text: 'Soft inside, golden outside, and completely fresh with zero artificial flavours.' }
+      ],
+      'stuffed-buns': [
+        { author: 'Gaurav T.', area: 'Model Town', rating: 5, date: '21 Nov 2026', text: 'Ordered the pack of 8 for a house party and every single guest finished two! Super flavourful cheese-herb filling.' },
+        { author: 'Preeti N.', area: 'Ramneek Avenue', rating: 5, date: '12 Nov 2026', text: 'Soft mini buns with generous stuffing. Great snack for kids and adults alike.' },
+        { author: 'Kunal M.', area: 'Pathankot Bypass', rating: 4, date: '03 Nov 2026', text: 'Nicely spiced and fresh. Reheat for 2 minutes and they taste freshly baked.' }
+      ],
+      'savoury-bake': [
+        { author: 'Bhavna R.', area: 'Model Town', rating: 5, date: '24 Nov 2026', text: 'Flaky golden pastry with a savoury filling that tastes homemade and light.' },
+        { author: 'Hardeep S.', area: 'Ramneek Avenue', rating: 4, date: '17 Nov 2026', text: 'Crisp, fresh, and no heavy oiliness. Great with evening tea.' }
+      ]
+    };
 
     /* =========================================================================
        CORE STATE, HELPERS, STORAGE & DEMO MODE
@@ -3563,6 +4239,11 @@
     const menuCount = document.getElementById('menuCount');
     const productGrid = document.getElementById('productGrid');
     const menuCakesNote = document.getElementById('menuCakesNote');
+    const menuFirstOrderChip = document.getElementById('menuFirstOrderChip');
+    const reviewsTrack = document.getElementById('reviewsTrack');
+    const reviewsOverallBadge = document.getElementById('reviewsOverallBadge');
+    const revPrevBtn = document.getElementById('revPrevBtn');
+    const revNextBtn = document.getElementById('revNextBtn');
     const navCartBtn = document.getElementById('openCartBtn');
     const navCartBadge = document.getElementById('navCartBadge');
     const navPointsCount = document.getElementById('navPointsCount');
@@ -4391,11 +5072,12 @@
       const content = document.createElement('div');
       content.className = 'card-content';
 
-      // Tags: 100% Eggless + up to 2 tags (CSS trims to 1 extra tag on phones)
+      // Tags: 100% Eggless + category highlight badge (Bestseller / New Arrival / City Special) + 1 extra tag
       const tagsRow = document.createElement('div');
       tagsRow.className = 'card-tags';
-      const extraTags = (product.tags || []).slice(0, 2);
+      const extraTags = (product.tags || []).slice(0, product.badge ? 1 : 2);
       tagsRow.innerHTML = '<span class="card-tag is-eggless">100% Eggless</span>' +
+        renderBadgePillHtml(product.badge) +
         extraTags.map(function (t) { return '<span class="card-tag">' + escHtml(t) + '</span>'; }).join('');
       content.appendChild(tagsRow);
 
@@ -4404,6 +5086,13 @@
       title.textContent = product.name;
       title.addEventListener('click', function () { openQuickView(product.id); });
       content.appendChild(title);
+
+      const ratingBtn = document.createElement('button');
+      ratingBtn.type = 'button';
+      ratingBtn.className = 'card-rating';
+      ratingBtn.setAttribute('aria-label', 'See customer ratings and reviews for ' + product.name);
+      ratingBtn.addEventListener('click', function () { openQuickView(product.id, true); });
+      content.appendChild(ratingBtn);
 
       if (product.description) {
         const desc = document.createElement('p');
@@ -4448,6 +5137,15 @@
       const vIdx = selectedVariants[product.id] || 0;
       const vBtns = card.querySelectorAll('.variant-pill');
       vBtns.forEach(function (b, i) { b.classList.toggle('is-active', i === vIdx); });
+
+      const ratingBtn = card.querySelector('.card-rating');
+      if (ratingBtn) {
+        const rSum = getProductRatingSummary(product.id);
+        ratingBtn.innerHTML =
+          renderStarsHtml(rSum.avg) +
+          '<span class="rating-avg">' + escHtml(rSum.avgLabel) + '</span>' +
+          '<span class="rating-count">(' + rSum.count + ')</span>';
+      }
 
       const priceRow = card.querySelector('.card-price-row');
       const actionsRow = card.querySelector('.card-actions');
@@ -4597,8 +5295,8 @@
       menuObserver.observe(productGrid);
     }
 
-    // QUICK VIEW MODAL (Multi-image swipe gallery + smooth vertical scroll + sticky price/cart bar)
-    function openQuickView(productId) {
+    // QUICK VIEW MODAL (Multi-image swipe gallery + smooth vertical scroll + Amazon-style item reviews + sticky price/cart bar)
+    function openQuickView(productId, scrollToReviews) {
       const product = getProductById(productId);
       if (!product) return;
       let vIdx = selectedVariants[product.id] || 0;
@@ -4608,7 +5306,10 @@
       const galleryIds = getProductGalleryIds(product);
       const totalSlides = galleryIds.length;
       const desc = product.description || 'Baked fresh. 100% eggless.';
-      const tags = ['100% Eggless'].concat((product.tags || []).slice(0, 2));
+      const extraTags = (product.tags || []).slice(0, product.badge ? 1 : 2);
+      const qvTagsHtml = '<span class="card-tag is-eggless">100% Eggless</span>' +
+        renderBadgePillHtml(product.badge) +
+        extraTags.map(function (t) { return '<span class="card-tag">' + escHtml(t) + '</span>'; }).join('');
 
       qvDialog.innerHTML =
         '<div class="qv-sheet-top" id="qvSheetTop" aria-hidden="true"><span class="qv-grab-bar"></span></div>' +
@@ -4630,8 +5331,9 @@
               '<div class="qv-gal-thumbs" id="qvGalThumbs"></div>' +
             '</div>' +
             '<div class="qv-body">' +
-              '<div class="card-tags">' + tags.map(function (t, i) { return '<span class="card-tag' + (i === 0 ? ' is-eggless' : '') + '">' + escHtml(t) + '</span>'; }).join('') + '</div>' +
+              '<div class="card-tags">' + qvTagsHtml + '</div>' +
               '<h2 id="qvTitle">' + escHtml(product.name) + '</h2>' +
+              '<button type="button" class="qv-rating-jump" id="qvRatingJump"></button>' +
               '<p class="qv-desc">' + escHtml(desc) + '</p>' +
               (product.details ? '<ul class="qv-details-list"><li class="card-tag">' + escHtml(product.details) + '</li></ul>' : '') +
               (product.variants && product.variants.length
@@ -4642,6 +5344,7 @@
                 : '') +
             '</div>' +
           '</div>' +
+          '<section class="qv-reviews" id="qvReviews" aria-label="Customer reviews for ' + escHtml(product.name) + '"></section>' +
         '</div>' +
         '<div class="qv-sticky-foot" id="qvStickyFoot"></div>';
 
@@ -4831,9 +5534,134 @@
         });
       });
 
+      const qvRatingJump = qvDialog.querySelector('#qvRatingJump');
+      const qvReviews = qvDialog.querySelector('#qvReviews');
+      let revFormOpen = false;
+      let pickedRating = 5;
+
+      function renderQvReviews() {
+        const list = getProductReviews(product.id);
+        const summary = getProductRatingSummary(product.id);
+
+        qvRatingJump.innerHTML =
+          renderStarsHtml(summary.avg) +
+          '<span class="rating-avg">' + escHtml(summary.avgLabel) + '</span>' +
+          '<span class="rating-count">' + summary.count + (summary.count === 1 ? ' rating &amp; review' : ' ratings &amp; reviews') + '</span>';
+
+        const barsHtml = [5, 4, 3, 2, 1].map(function (star) {
+          const c = summary.breakdown[star] || 0;
+          const pct = summary.count ? Math.round((c / summary.count) * 100) : 0;
+          return '<div class="qv-rev-bar-row">' +
+            '<span>' + star + ' star</span>' +
+            '<div class="qv-rev-bar-track"><div class="qv-rev-bar-fill" style="width:' + pct + '%;"></div></div>' +
+            '<span style="text-align:right;">' + pct + '%</span>' +
+          '</div>';
+        }).join('');
+
+        const revCardsHtml = list.map(function (rev) {
+          const revAuthor = rev.author || rev.name || 'Customer';
+          const revText = rev.text || rev.comment || '';
+          const initials = String(revAuthor).trim().charAt(0).toUpperCase();
+          return '<article class="qv-rev-card">' +
+            '<div class="qv-rev-top">' +
+              '<div class="qv-rev-author">' +
+                '<span class="qv-rev-avatar" aria-hidden="true">' + escHtml(initials) + '</span>' +
+                '<div>' +
+                  '<div class="qv-rev-name">' + escHtml(revAuthor) + '</div>' +
+                  '<div class="qv-rev-meta">' + escHtml((rev.area || 'Jalandhar') + ' · ' + (rev.date || 'Recent')) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="qv-rev-rating-pill">' + renderStarsHtml(rev.rating) + '<span>' + Number(rev.rating).toFixed(1) + '</span></div>' +
+            '</div>' +
+            '<p class="qv-rev-text">' + escHtml(revText) + '</p>' +
+          '</article>';
+        }).join('');
+
+        qvReviews.innerHTML =
+          '<div class="qv-reviews-head">' +
+            '<h3>Customer Reviews</h3>' +
+            '<button type="button" class="btn btn-outline" id="qvWriteRevToggle" style="min-height:36px;padding:0 0.9rem;font-size:0.82rem;">' + (revFormOpen ? 'Cancel' : 'Write a review') + '</button>' +
+          '</div>' +
+          '<div class="qv-rev-summary">' +
+            '<div class="qv-rev-big">' +
+              '<div class="qv-rev-score">' + escHtml(summary.avgLabel) + '</div>' +
+              renderStarsHtml(summary.avg) +
+              '<div class="qv-rev-sub">Based on ' + summary.count + (summary.count === 1 ? ' review' : ' reviews') + '</div>' +
+            '</div>' +
+            '<div class="qv-rev-bars">' + barsHtml + '</div>' +
+          '</div>' +
+          '<form class="qv-rev-form" id="qvRevForm"' + (revFormOpen ? '' : ' hidden') + ' novalidate>' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">' +
+              '<label style="font-size:0.82rem;font-weight:600;color:var(--ink);">Your rating *</label>' +
+              '<div class="qv-star-picker" id="qvStarPicker">' +
+                [1, 2, 3, 4, 5].map(function (n) {
+                  return '<button type="button" class="qv-star-pick-btn' + (n <= pickedRating ? ' is-lit' : '') + '" data-star="' + n + '" aria-label="Rate ' + n + ' out of 5 stars">★</button>';
+                }).join('') +
+              '</div>' +
+            '</div>' +
+            '<div class="qv-rev-form-grid">' +
+              '<input class="form-input" id="qvRevName" placeholder="Your name *" maxlength="48" required />' +
+              '<input class="form-input" id="qvRevArea" placeholder="Area (e.g. Model Town)" maxlength="48" />' +
+            '</div>' +
+            '<textarea class="form-textarea" id="qvRevText" placeholder="Share how it tasted, freshness, texture…" maxlength="320" required></textarea>' +
+            '<div class="field-error" id="qvRevErr" aria-live="polite"></div>' +
+            '<div style="display:flex;justify-content:flex-end;">' +
+              '<button type="submit" class="btn btn-primary" style="min-height:40px;padding:0 1.15rem;font-size:0.86rem;">Post review</button>' +
+            '</div>' +
+          '</form>' +
+          '<div class="qv-rev-list">' + revCardsHtml + '</div>';
+
+        qvReviews.querySelector('#qvWriteRevToggle').addEventListener('click', function () {
+          revFormOpen = !revFormOpen;
+          renderQvReviews();
+        });
+
+        const starBtns = qvReviews.querySelectorAll('.qv-star-pick-btn');
+        starBtns.forEach(function (sb) {
+          sb.addEventListener('click', function () {
+            pickedRating = Number(sb.dataset.star) || 5;
+            starBtns.forEach(function (b) {
+              b.classList.toggle('is-lit', Number(b.dataset.star) <= pickedRating);
+            });
+          });
+        });
+
+        const revForm = qvReviews.querySelector('#qvRevForm');
+        revForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const nameVal = (qvReviews.querySelector('#qvRevName').value || '').trim();
+          const areaVal = (qvReviews.querySelector('#qvRevArea').value || '').trim() || 'Jalandhar';
+          const textVal = (qvReviews.querySelector('#qvRevText').value || '').trim();
+          const errEl = qvReviews.querySelector('#qvRevErr');
+          if (nameVal.length < 2) { errEl.textContent = 'Please enter your name.'; return; }
+          if (textVal.length < 6) { errEl.textContent = 'Please write a short review (at least 6 characters).'; return; }
+          addProductReview(product.id, {
+            author: nameVal,
+            area: areaVal,
+            rating: pickedRating,
+            text: textVal,
+            date: 'Just now'
+          });
+          revFormOpen = false;
+          pickedRating = 5;
+          renderQvReviews();
+          showToast('Thanks for your review!');
+        });
+      }
+
+      qvRatingJump.addEventListener('click', function () {
+        qvReviews.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+      });
+
+      renderQvReviews();
       renderQvFooter();
       qvScroll.scrollTop = 0;
       openOverlay(qvModal, false);
+      if (scrollToReviews) {
+        requestAnimationFrame(function () {
+          qvReviews.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+        });
+      }
     }
 
     /* =========================================================================
@@ -4856,12 +5684,183 @@
     let orders = readStore(ORDERS_KEY, []);
     if (!Array.isArray(orders)) orders = [];
 
+    const REVIEWS_KEY = 'cyn_reviews_v1';
+    let userReviews = readStore(REVIEWS_KEY, {});
+    if (!userReviews || typeof userReviews !== 'object') userReviews = {};
+
     let pointsStore = readStore(POINTS_KEY, {});
     if (!pointsStore || typeof pointsStore !== 'object') pointsStore = {};
 
     // Session-only verified phone state
     let verifiedPhone = null;
     let redeemPointsSelected = 0;
+
+    function isFirstTimeBuyer() {
+      return !orders.some(function (o) { return o && o.status !== 'cancelled'; });
+    }
+
+    function updateFirstOrderBannerVisibility() {
+      if (menuFirstOrderChip) {
+        const pct = CONFIG.FIRST_ORDER_DISCOUNT_PERCENT || 0;
+        menuFirstOrderChip.textContent = 'First order: ' + pct + '% off';
+        menuFirstOrderChip.hidden = !(pct > 0 && isFirstTimeBuyer());
+      }
+    }
+
+    function renderBadgePillHtml(badge) {
+      if (!badge) return '';
+      const norm = String(badge).toLowerCase();
+      let cls = 'is-bestseller';
+      if (norm.indexOf('new') !== -1) cls = 'is-new-arrival';
+      else if (norm.indexOf('city') !== -1) cls = 'is-city-special';
+      return '<span class="card-tag ' + cls + '">' + escHtml(badge) + '</span>';
+    }
+
+    function renderStarsHtml(rating) {
+      const safe = Math.max(0, Math.min(5, Number(rating) || 0));
+      const pct = ((safe / 5) * 100).toFixed(1);
+      return '<span class="star-bar" aria-label="' + safe.toFixed(1) + ' out of 5 stars">★★★★★<span class="star-bar-fill" style="width:' + pct + '%;">★★★★★</span></span>';
+    }
+
+    function getProductReviews(productId) {
+      const custom = Array.isArray(userReviews[productId]) ? userReviews[productId] : [];
+      const seeded = Array.isArray(PRODUCT_REVIEWS_SEED[productId]) ? PRODUCT_REVIEWS_SEED[productId] : [];
+      return custom.concat(seeded);
+    }
+
+    function getProductRatingSummary(productId) {
+      const list = getProductReviews(productId);
+      const breakdown = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+      let sum = 0;
+      list.forEach(function (r) {
+        const val = Math.max(1, Math.min(5, Math.round(Number(r.rating) || 5)));
+        breakdown[val] = (breakdown[val] || 0) + 1;
+        sum += Number(r.rating) || 5;
+      });
+      const count = list.length;
+      const avg = count ? sum / count : 0;
+      return {
+        avg: avg,
+        avgLabel: count ? avg.toFixed(1) : 'New',
+        count: count,
+        breakdown: breakdown
+      };
+    }
+
+    function addProductReview(productId, reviewObj) {
+      if (!Array.isArray(userReviews[productId])) userReviews[productId] = [];
+      userReviews[productId].unshift(reviewObj);
+      writeStore(REVIEWS_KEY, userReviews);
+      refreshAllMenuCardStates();
+      renderReviewsCarousel();
+    }
+
+    function renderReviewsCarousel() {
+      if (!reviewsTrack) return;
+      const buckets = PRODUCTS.map(function (prod) {
+        return getProductReviews(prod.id).map(function (rev) {
+          return { product: prod, review: rev };
+        });
+      });
+
+      // Interleave reviews across products so consecutive slides feature different items
+      const allItems = [];
+      let round = 0;
+      let added = true;
+      while (added) {
+        added = false;
+        for (let i = 0; i < buckets.length; i++) {
+          if (buckets[i][round]) {
+            allItems.push(buckets[i][round]);
+            added = true;
+          }
+        }
+        round++;
+      }
+
+      const totalCount = allItems.length;
+      const totalSum = allItems.reduce(function (acc, item) { return acc + (Number(item.review.rating) || 5); }, 0);
+      const overallAvg = totalCount ? (totalSum / totalCount).toFixed(1) : '5.0';
+
+      if (reviewsOverallBadge) {
+        reviewsOverallBadge.innerHTML = '<span class="star-char" aria-hidden="true">★</span> ' + overallAvg + ' · ' + totalCount + ' Customer Reviews';
+      }
+
+      reviewsTrack.innerHTML = '';
+      allItems.forEach(function (entry) {
+        const prod = entry.product;
+        const rev = entry.review;
+        const revAuthor = rev.author || rev.name || 'Customer';
+        const revText = rev.text || rev.comment || '';
+        const initial = String(revAuthor).trim().charAt(0).toUpperCase();
+        const card = document.createElement('article');
+        card.className = 'review-slide-card';
+        card.innerHTML =
+          '<div class="review-slide-stars">' +
+            renderStarsHtml(rev.rating) +
+            '<span class="review-slide-score">' + Number(rev.rating).toFixed(1) + '</span>' +
+          '</div>' +
+          '<p class="review-slide-quote">“' + escHtml(revText) + '”</p>' +
+          '<button type="button" class="review-slide-prod" data-prod-id="' + escHtml(prod.id) + '">' + escHtml(prod.name) + ' ↗</button>' +
+          '<div class="review-slide-foot">' +
+            '<div class="qv-rev-author">' +
+              '<span class="qv-rev-avatar" aria-hidden="true">' + escHtml(initial) + '</span>' +
+              '<div>' +
+                '<div class="qv-rev-name">' + escHtml(revAuthor) + '</div>' +
+                '<div class="qv-rev-meta">' + escHtml(rev.area || 'Jalandhar') + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<span class="qv-rev-meta">' + escHtml(rev.date || 'Recent') + '</span>' +
+          '</div>';
+
+        card.querySelector('.review-slide-prod').addEventListener('click', function () {
+          openQuickView(prod.id, true);
+        });
+        reviewsTrack.appendChild(card);
+      });
+    }
+
+    function bindReviewsCarousel() {
+      if (!reviewsTrack) return;
+      function slideReviews(dir) {
+        const firstCard = reviewsTrack.querySelector('.review-slide-card');
+        const step = (firstCard ? firstCard.offsetWidth : 340) + 18;
+        const maxScroll = Math.max(0, reviewsTrack.scrollWidth - reviewsTrack.clientWidth);
+        if (dir > 0 && reviewsTrack.scrollLeft >= maxScroll - 8) {
+          reviewsTrack.scrollTo({ left: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+        } else if (dir < 0 && reviewsTrack.scrollLeft <= 8) {
+          reviewsTrack.scrollTo({ left: maxScroll, behavior: prefersReduced ? 'auto' : 'smooth' });
+        } else {
+          reviewsTrack.scrollBy({ left: dir * step, behavior: prefersReduced ? 'auto' : 'smooth' });
+        }
+      }
+
+      if (revNextBtn) revNextBtn.addEventListener('click', function () { slideReviews(1); });
+      if (revPrevBtn) revPrevBtn.addEventListener('click', function () { slideReviews(-1); });
+
+      let dragging = false;
+      let startX = 0;
+      let startLeft = 0;
+      reviewsTrack.addEventListener('pointerdown', function (e) {
+        if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('button')) return;
+        dragging = true;
+        startX = e.clientX;
+        startLeft = reviewsTrack.scrollLeft;
+        reviewsTrack.classList.add('is-dragging');
+        try { reviewsTrack.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      reviewsTrack.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        reviewsTrack.scrollLeft = startLeft - (e.clientX - startX);
+      });
+      function stopDrag() {
+        if (!dragging) return;
+        dragging = false;
+        reviewsTrack.classList.remove('is-dragging');
+      }
+      reviewsTrack.addEventListener('pointerup', stopDrag);
+      reviewsTrack.addEventListener('pointercancel', stopDrag);
+    }
 
     function normalizePhone(raw) {
       return String(raw || '').replace(/\D/g, '').slice(-10);
@@ -5047,10 +6046,17 @@
 
     function computeTotals(fulfilmentMode) {
       const subtotal = cart.reduce(function (sum, item) { return sum + item.unitPrice * item.qty; }, 0);
+      const firstOrderPct = CONFIG.FIRST_ORDER_DISCOUNT_PERCENT || 0;
+      const firstOrderEligible = firstOrderPct > 0 && isFirstTimeBuyer();
+      const firstOrderDiscount = (firstOrderEligible && subtotal > 0)
+        ? Math.round(subtotal * (firstOrderPct / 100))
+        : 0;
+      const subtotalAfterFirstOrder = Math.max(0, subtotal - firstOrderDiscount);
+
       const availPts = verifiedPhone ? getPointsSummary(verifiedPhone).available : 0;
 
-      // Max redeemable points: min(available, floor((subtotal * MAX_REDEEM_PERCENT / 100) / POINT_VALUE_RS / step) * step)
-      const maxRsByCap = subtotal * (CONFIG.MAX_REDEEM_PERCENT / 100);
+      // Max redeemable points: min(available, floor((subtotalAfterFirstOrder * MAX_REDEEM_PERCENT / 100) / POINT_VALUE_RS / step) * step)
+      const maxRsByCap = subtotalAfterFirstOrder * (CONFIG.MAX_REDEEM_PERCENT / 100);
       const maxPtsByCap = Math.floor(maxRsByCap / CONFIG.POINT_VALUE_RS / CONFIG.REDEEM_STEP_POINTS) * CONFIG.REDEEM_STEP_POINTS;
       const maxUsableRaw = Math.min(availPts, maxPtsByCap);
       const maxUsable = maxUsableRaw >= CONFIG.MIN_REDEEM_POINTS
@@ -5060,8 +6066,8 @@
       if (redeemPointsSelected > maxUsable) redeemPointsSelected = maxUsable;
       if (redeemPointsSelected > 0 && redeemPointsSelected < CONFIG.MIN_REDEEM_POINTS) redeemPointsSelected = 0;
 
-      const pointsDiscount = Math.min(subtotal, Math.round(redeemPointsSelected * CONFIG.POINT_VALUE_RS));
-      const goodsAfterDiscount = Math.max(0, subtotal - pointsDiscount);
+      const pointsDiscount = Math.min(subtotalAfterFirstOrder, Math.round(redeemPointsSelected * CONFIG.POINT_VALUE_RS));
+      const goodsAfterDiscount = Math.max(0, subtotalAfterFirstOrder - pointsDiscount);
 
       let deliveryFee = 0;
       const isPickup = fulfilmentMode === 'pickup';
@@ -5078,6 +6084,9 @@
 
       return {
         subtotal: subtotal,
+        firstOrderEligible: firstOrderEligible,
+        firstOrderPercent: firstOrderPct,
+        firstOrderDiscount: firstOrderDiscount,
         availablePoints: availPts,
         maxUsablePoints: maxUsable,
         pointsUsed: redeemPointsSelected,
@@ -5280,7 +6289,11 @@
 
     function renderCartDrawer() {
       if (!cart.length) {
+        const firstPct = CONFIG.FIRST_ORDER_DISCOUNT_PERCENT || 0;
         cartBody.innerHTML =
+          (firstPct > 0 && isFirstTimeBuyer()
+            ? '<div class="first-order-banner"><div><strong>Welcome offer:</strong> ' + firstPct + '% off is applied automatically on your first order before checkout.</div><span class="first-order-pill-tag">' + firstPct + '% OFF</span></div>'
+            : '') +
           '<div class="cart-empty">' +
             '<img src="assets/baker-mascot.png" alt="Cynosure baker mascot" />' +
             '<h3>Your basket is empty</h3>' +
@@ -5297,6 +6310,7 @@
         return;
       }
 
+      const totals = computeTotals(savedUser.fulfilment);
       const list = document.createElement('div');
       list.className = 'cart-list';
 
@@ -5331,10 +6345,17 @@
 
       const ptsHost = document.createElement('div');
       cartBody.innerHTML = '';
+      if (totals.firstOrderDiscount > 0) {
+        const banner = document.createElement('div');
+        banner.className = 'first-order-banner';
+        banner.innerHTML =
+          '<div><strong>First-time buyer offer applied!</strong> Saving ' + formatRs(totals.firstOrderDiscount) + ' (' + totals.firstOrderPercent + '% off) before checkout.</div>' +
+          '<span class="first-order-pill-tag">' + totals.firstOrderPercent + '% OFF</span>';
+        cartBody.appendChild(banner);
+      }
       cartBody.appendChild(list);
       cartBody.appendChild(ptsHost);
 
-      const totals = computeTotals(savedUser.fulfilment);
       buildPointsWidget(ptsHost, totals, renderCartDrawer);
 
       const minNotMet = CONFIG.MIN_ORDER_RS > 0 && totals.subtotal < CONFIG.MIN_ORDER_RS;
@@ -5342,6 +6363,7 @@
       cartFoot.innerHTML =
         '<div class="totals-box">' +
           '<div class="totals-row"><span>Subtotal</span><span id="ctSub"></span></div>' +
+          (totals.firstOrderDiscount > 0 ? '<div class="totals-row is-discount"><span>First-order discount (' + totals.firstOrderPercent + '%)</span><span id="ctFirstDisc"></span></div>' : '') +
           (totals.pointsDiscount > 0 ? '<div class="totals-row is-discount"><span>Points discount</span><span id="ctDisc"></span></div>' : '') +
           '<div class="totals-row"><span>Delivery fee</span><span id="ctDel"></span></div>' +
           '<div class="totals-row is-grand"><span>Total</span><span id="ctTot"></span></div>' +
@@ -5354,6 +6376,7 @@
         '<a class="btn btn-outline" style="width:100%;margin-top:0.5rem;" href="https://wa.me/' + CONFIG.BRAND_WHATSAPP + '?text=' + encodeURIComponent(buildQuickCartWaText()) + '" target="_blank" rel="noopener noreferrer">Ask on WhatsApp instead</a>';
 
       animateNumber(cartFoot.querySelector('#ctSub'), totals.subtotal, formatRs, 300);
+      if (totals.firstOrderDiscount > 0) animateNumber(cartFoot.querySelector('#ctFirstDisc'), totals.firstOrderDiscount, function (v) { return '−' + formatRs(v); }, 300);
       if (totals.pointsDiscount > 0) animateNumber(cartFoot.querySelector('#ctDisc'), totals.pointsDiscount, function (v) { return '−' + formatRs(v); }, 300);
       cartFoot.querySelector('#ctDel').textContent = totals.deliveryFee > 0 ? formatRs(totals.deliveryFee) : 'Free';
       animateNumber(cartFoot.querySelector('#ctTot'), totals.total, formatRs, 300);
@@ -5429,6 +6452,7 @@
         lines.push('• ' + it.name + (it.variantLabel ? ' (' + it.variantLabel + ')' : '') + ' × ' + it.qty + ' = ' + formatRs(it.unitPrice * it.qty));
       });
       lines.push('', 'Subtotal: ' + formatRs(order.subtotal));
+      if (order.firstOrderDiscount > 0) lines.push('First-order discount (' + (CONFIG.FIRST_ORDER_DISCOUNT_PERCENT || 15) + '%): −' + formatRs(order.firstOrderDiscount));
       if (order.pointsUsed > 0) lines.push('Cynosure Points Used: ' + order.pointsUsed + ' (−' + formatRs(order.pointsDiscount) + ')');
       lines.push('Delivery Fee: ' + (order.deliveryFee > 0 ? formatRs(order.deliveryFee) : 'Free'));
       lines.push('*Total: ' + formatRs(order.total) + '*');
@@ -5455,6 +6479,9 @@
             '<span>' + formatRs(totals.total) + ' ▾</span>' +
           '</button>' +
           '<div class="summary-body">' +
+            (totals.firstOrderDiscount > 0
+              ? '<div class="first-order-banner" style="margin-bottom:0.7rem;"><div><strong>First-order ' + totals.firstOrderPercent + '% off</strong> applied</div><span class="first-order-pill-tag">−' + formatRs(totals.firstOrderDiscount) + '</span></div>'
+              : '') +
             cart.map(function (it) {
               const varPart = it.variantLabel ? escHtml(it.variantLabel) + ' · ' + formatRs(it.unitPrice) : formatRs(it.unitPrice);
               return '<div style="display:flex;justify-content:space-between;gap:0.5rem;font-size:0.84rem;margin-bottom:0.4rem;">' +
@@ -5464,6 +6491,7 @@
             }).join('') +
             '<div class="totals-box" style="margin-top:0.65rem;padding-top:0.65rem;border-top:1px solid var(--ink-15);">' +
               '<div class="totals-row"><span>Subtotal</span><span id="coSumSub">' + formatRs(totals.subtotal) + '</span></div>' +
+              (totals.firstOrderDiscount > 0 ? '<div class="totals-row is-discount"><span>First-order discount (' + totals.firstOrderPercent + '%)</span><span id="coSumFirstDisc">−' + formatRs(totals.firstOrderDiscount) + '</span></div>' : '') +
               (totals.pointsDiscount > 0 ? '<div class="totals-row is-discount"><span>Points discount</span><span id="coSumDisc">−' + formatRs(totals.pointsDiscount) + '</span></div>' : '') +
               '<div class="totals-row"><span>Delivery</span><span>' + (totals.deliveryFee > 0 ? formatRs(totals.deliveryFee) : 'Free') + '</span></div>' +
               '<div class="totals-row is-grand"><span>Total</span><span id="coSumTot">' + formatRs(totals.total) + '</span></div>' +
@@ -5846,6 +6874,7 @@
                 '</div>';
               }).join('') +
               '<div class="totals-box" style="margin-top:0.6rem;padding-top:0.6rem;border-top:1px solid var(--ink-15);">' +
+                (ord.firstOrderDiscount > 0 ? '<div class="totals-row is-discount"><span>First-order discount (' + (CONFIG.FIRST_ORDER_DISCOUNT_PERCENT || 15) + '%)</span><span>−' + formatRs(ord.firstOrderDiscount) + '</span></div>' : '') +
                 (ord.pointsDiscount > 0 ? '<div class="totals-row is-discount"><span>Points discount</span><span>−' + formatRs(ord.pointsDiscount) + '</span></div>' : '') +
                 '<div class="totals-row is-grand"><span>Total</span><span>' + formatRs(ord.total) + '</span></div>' +
               '</div>' +
@@ -6030,6 +7059,7 @@
       lastCompletedOrder = order;
       checkoutStep = 3;
       isSubmittingOrder = false;
+      updateFirstOrderBannerVisibility();
       renderCheckoutStep();
       renderDemoControls();
     }
@@ -6045,6 +7075,7 @@
         customer: Object.assign({}, savedUser),
         items: cart.map(function (i) { return Object.assign({}, i); }),
         subtotal: totals.subtotal,
+        firstOrderDiscount: totals.firstOrderDiscount,
         pointsUsed: totals.pointsUsed,
         pointsDiscount: totals.pointsDiscount,
         deliveryFee: totals.deliveryFee,
@@ -6373,6 +7404,9 @@
     prepareOpeningOffsets();
     updateActiveCategoryMeta(0, true);
     renderMenuCategory(0, false);
+    renderReviewsCarousel();
+    bindReviewsCarousel();
+    updateFirstOrderBannerVisibility();
     saveCartAndSync(true);
     updateNavPoints();
     initFooter();
