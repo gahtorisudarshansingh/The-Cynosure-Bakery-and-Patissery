@@ -1574,6 +1574,7 @@
       padding: 1.25rem;
       pointer-events: none;
       opacity: 0;
+      overscroll-behavior: contain;
       transition: opacity 350ms var(--ease-out);
     }
 
@@ -1581,81 +1582,469 @@
 
     .qv-dialog {
       position: relative;
-      width: min(860px, 100%);
+      width: min(920px, 100%);
       max-height: 90svh;
-      overflow-y: auto;
       background: var(--cream);
       color: var(--ink);
       border-radius: 30px;
-      padding: clamp(1.25rem, 3vw, 2rem);
+      padding: 0;
       box-shadow: 0 30px 70px rgba(25, 4, 10, 0.42);
       transform: scale(0.94);
       transition: transform 350ms var(--ease-out);
-      display: grid;
-      grid-template-columns: 1fr 1.05fr;
-      gap: clamp(1.25rem, 3vw, 2rem);
-      align-items: center;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
     }
 
     .modal-shell.is-open .qv-dialog { transform: scale(1); }
 
-    @media (max-width: 720px) {
-      .modal-shell { align-items: flex-end; padding: 0; }
-      .qv-dialog {
-        width: 100%;
-        border-radius: 26px 26px 0 0;
-        grid-template-columns: 1fr;
-        max-height: 88svh;
-        transform: translateY(32px);
-      }
-      .modal-shell.is-open .qv-dialog { transform: translateY(0); }
+    .qv-sheet-top {
+      position: relative;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem 1rem 0.35rem;
+      flex-shrink: 0;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .qv-grab-bar {
+      width: 42px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(43, 7, 18, 0.22);
+    }
+
+    .qv-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
+      padding: clamp(1.25rem, 2.8vw, 2rem);
+    }
+
+    .qv-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: clamp(1.25rem, 3vw, 2rem);
+      align-items: start;
     }
 
     .dialog-close {
       position: absolute;
-      top: 1rem;
-      right: 1rem;
-      width: 44px;
-      height: 44px;
+      top: 0.9rem;
+      right: 0.9rem;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       border: none;
-      background: rgba(43, 7, 18, 0.08);
+      background: rgba(43, 7, 18, 0.09);
       color: var(--ink);
       font-size: 1.35rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      z-index: 2;
+      z-index: 4;
     }
 
     .dialog-close:hover { background: rgba(43, 7, 18, 0.16); }
 
-    .qv-media {
+    /* Multi-image gallery inside Quick View */
+    .qv-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .qv-gallery-stage {
+      position: relative;
       width: 100%;
       aspect-ratio: 1 / 1;
       border-radius: 22px;
       overflow: hidden;
+      background: radial-gradient(circle at 50% 55%, rgba(var(--cat-rgb), 0.25) 0%, rgba(var(--cat-rgb), 0.06) 72%, transparent 100%);
+    }
+
+    .qv-gallery-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
+      cursor: grab;
+    }
+
+    .qv-gallery-track::-webkit-scrollbar { display: none; }
+    .qv-gallery-track.is-dragging {
+      scroll-behavior: auto;
+      scroll-snap-type: none;
+      cursor: grabbing;
+      user-select: none;
+    }
+
+    .qv-gallery-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 1.25rem;
-      background: radial-gradient(circle at 50% 55%, rgba(var(--cat-rgb), 0.25) 0%, rgba(var(--cat-rgb), 0.06) 72%, transparent 100%);
     }
 
-    .qv-media img {
-      max-width: 88%;
-      max-height: 88%;
+    .qv-gallery-slide img {
+      width: 100%;
+      height: 100%;
       object-fit: contain;
       filter: drop-shadow(0 18px 20px rgba(60, 25, 25, 0.3));
-      transition: transform 250ms var(--ease-out);
+      pointer-events: none;
+      user-select: none;
     }
 
-    .qv-body h2 { margin: 0.4rem 0 0; font-size: clamp(1.4rem, 2.6vw, 1.85rem); line-height: 1.2; }
-    .qv-desc { margin: 0.65rem 0 0; font-size: 0.95rem; color: var(--ink-75); line-height: 1.5; }
+    .qv-gal-counter {
+      position: absolute;
+      top: 0.7rem;
+      left: 0.7rem;
+      z-index: 3;
+      padding: 0.24rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(43, 7, 18, 0.72);
+      color: var(--cream);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      pointer-events: none;
+    }
+
+    .qv-gal-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(43, 7, 18, 0.14);
+      background: rgba(255, 246, 232, 0.92);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(43, 7, 18, 0.16);
+      transition: transform 180ms ease, background-color 180ms ease;
+    }
+
+    .qv-gal-btn:hover { background: #FFFFFF; transform: translateY(-50%) scale(1.06); }
+    .qv-gal-btn:active { transform: translateY(-50%) scale(0.95); }
+    .qv-gal-btn.is-prev { left: 0.6rem; }
+    .qv-gal-btn.is-next { right: 0.6rem; }
+
+    .qv-gal-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.38rem;
+    }
+
+    .qv-gal-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      background: rgba(43, 7, 18, 0.22);
+      cursor: pointer;
+      transition: width 220ms var(--ease-out), background-color 220ms ease;
+    }
+
+    .qv-gal-dot.is-active {
+      width: 20px;
+      background: var(--crimson);
+    }
+
+    .qv-gal-thumbs {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(52px, 1fr);
+      gap: 0.45rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 2px;
+    }
+
+    .qv-gal-thumbs::-webkit-scrollbar { display: none; }
+
+    .qv-gal-thumb {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      max-height: 68px;
+      width: 100%;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      background: rgba(var(--cat-rgb), 0.14);
+      padding: 5px;
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 180ms ease, transform 180ms ease, opacity 180ms ease;
+      opacity: 0.72;
+    }
+
+    .qv-gal-thumb.is-active {
+      border-color: var(--crimson);
+      opacity: 1;
+      background: rgba(var(--cat-rgb), 0.24);
+    }
+
+    .qv-gal-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .qv-gal-placeholder-slot {
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      border: 2px dashed rgba(var(--cat-rgb), 0.55);
+      background: rgba(var(--cat-rgb), 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      color: var(--ink-75);
+      overflow: hidden;
+    }
+
+    .qv-gal-placeholder-slot svg {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      stroke: rgb(var(--cat-rgb));
+      opacity: 0.9;
+    }
+
+    .qv-gal-placeholder-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-75);
+      background: rgba(255, 246, 232, 0.78);
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .qv-thumb-slot {
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      border: 1.5px dashed rgba(var(--cat-rgb), 0.52);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      color: var(--ink-75);
+    }
+
+    .qv-thumb-slot svg {
+      width: 20px;
+      height: 20px;
+      stroke: rgb(var(--cat-rgb));
+      opacity: 0.85;
+    }
+
+    .qv-thumb-slot-num {
+      font-size: 0.62rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink-75);
+    }
+
+    .qv-body {
+      min-width: 0;
+      padding-right: 1.8rem;
+    }
+
+    .qv-body h2 { margin: 0.45rem 0 0; font-size: clamp(1.35rem, 2.5vw, 1.8rem); line-height: 1.2; }
+    .qv-desc { margin: 0.65rem 0 0; font-size: 0.94rem; color: var(--ink-75); line-height: 1.55; }
     .qv-details-list { margin: 0.75rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .qv-price { margin: 1rem 0 0; font-size: 1.75rem; font-weight: 700; display: flex; align-items: baseline; gap: 0.45rem; flex-wrap: wrap; }
-    .qv-controls { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
+    .qv-opt-label { margin: 0.95rem 0 0; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-55); }
+    .qv-body .variant-row { margin-top: 0.45rem; }
+
+    /* Sticky Quick View footer: price & Add to cart / Order now ALWAYS visible */
+    .qv-sticky-foot {
+      flex-shrink: 0;
+      background: var(--cream-soft);
+      border-top: 1px solid var(--ink-15);
+      padding: 0.85rem clamp(1.25rem, 2.8vw, 2rem);
+      box-shadow: 0 -8px 24px rgba(43, 7, 18, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .qv-foot-price-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .qv-price-val {
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .qv-foot-var-chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-75);
+      background: rgba(43, 7, 18, 0.07);
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .qv-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: nowrap;
+    }
+
+    .qv-foot-btns {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    @media (max-width: 720px) {
+      .modal-shell { align-items: flex-end; padding: 0; }
+      .qv-dialog {
+        width: 100%;
+        max-height: 92svh;
+        border-radius: 26px 26px 0 0;
+        transform: translateY(32px);
+      }
+      .modal-shell.is-open .qv-dialog { transform: translateY(0); }
+
+      .qv-sheet-top { display: flex; }
+
+      .qv-dialog > .dialog-close {
+        top: 0.55rem;
+        right: 0.75rem;
+        width: 38px;
+        height: 38px;
+        font-size: 1.25rem;
+      }
+
+      .qv-scroll {
+        padding: 0.2rem 1.05rem 1rem;
+      }
+
+      .qv-grid {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+      }
+
+      .qv-gallery-stage {
+        aspect-ratio: auto;
+        height: clamp(190px, 33svh, 250px);
+        border-radius: 18px;
+      }
+
+      .qv-gallery-slide { padding: 0.85rem; }
+
+      .qv-gal-btn {
+        width: 34px;
+        height: 34px;
+      }
+
+      .qv-gal-thumb { max-height: 52px; border-radius: 10px; }
+
+      .qv-body { padding-right: 0; }
+      .qv-body h2 { font-size: 1.25rem; }
+      .qv-desc { font-size: 0.86rem; line-height: 1.48; }
+
+      .qv-body .variant-row {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .qv-body .variant-row::-webkit-scrollbar { display: none; }
+      .qv-body .variant-pill { flex: 0 0 auto; }
+
+      .qv-sticky-foot {
+        padding: 0.75rem 1.05rem calc(0.85rem + env(safe-area-inset-bottom, 0px));
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 0.6rem 0.75rem;
+        align-items: center;
+      }
+
+      .qv-price-val { font-size: 1.38rem; }
+
+      .qv-controls {
+        display: contents;
+      }
+
+      .qv-sticky-foot .qty-stepper {
+        min-height: 38px;
+        height: 38px;
+        justify-self: end;
+      }
+
+      .qv-sticky-foot .qty-stepper button {
+        width: 32px;
+        height: 32px;
+      }
+
+      .qv-foot-btns {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.55rem;
+      }
+
+      .qv-foot-btns.is-single {
+        grid-template-columns: 1fr;
+      }
+
+      .qv-foot-btns .btn {
+        height: 44px;
+        min-height: 44px;
+        font-size: 0.86rem;
+        padding: 0 0.7rem;
+        width: 100%;
+      }
+    }
 
     /* Drawers (Cart, My Cynosure, Checkout) */
     .drawer {
@@ -1672,6 +2061,7 @@
       flex-direction: column;
       transform: translateX(100%);
       visibility: hidden;
+      overscroll-behavior: contain;
       transition: transform 550ms var(--ease-out), visibility 550ms;
     }
 
@@ -1695,7 +2085,10 @@
 
     .drawer-body {
       flex: 1;
+      min-height: 0;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
       padding: 1.25rem 1.4rem;
       overscroll-behavior: contain;
     }
@@ -2464,22 +2857,22 @@
   <div class="overlay-backdrop" id="overlayBackdrop" aria-hidden="true"></div>
 
   <!-- QUICK VIEW MODAL -->
-  <div class="modal-shell" id="qvModal" role="dialog" aria-modal="true" aria-labelledby="qvTitle" aria-hidden="true">
-    <div class="qv-dialog" id="qvDialog"></div>
+  <div class="modal-shell" id="qvModal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="qvTitle" aria-hidden="true">
+    <div class="qv-dialog" id="qvDialog" data-lenis-prevent></div>
   </div>
 
   <!-- CART DRAWER -->
-  <aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" aria-hidden="true">
+  <aside class="drawer" id="cartDrawer" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" aria-hidden="true">
     <div class="drawer-head">
       <h2 id="cartDrawerTitle">Your Basket</h2>
       <button type="button" class="dialog-close" data-close="cart" aria-label="Close basket">&times;</button>
     </div>
-    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-body" id="cartBody" data-lenis-prevent></div>
     <div class="drawer-foot" id="cartFoot"></div>
   </aside>
 
   <!-- CHECKOUT DRAWER -->
-  <aside class="drawer is-wide" id="checkoutDrawer" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" aria-hidden="true">
+  <aside class="drawer is-wide" id="checkoutDrawer" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" aria-hidden="true">
     <div class="drawer-head">
       <h2 id="checkoutTitle">Checkout</h2>
       <button type="button" class="dialog-close" data-close="checkout" aria-label="Close checkout">&times;</button>
@@ -2492,26 +2885,26 @@
       </div>
       <div class="stepper-track"><div class="stepper-fill" id="stepperFill"></div></div>
     </div>
-    <div class="drawer-body" id="checkoutBody"></div>
+    <div class="drawer-body" id="checkoutBody" data-lenis-prevent></div>
   </aside>
 
   <!-- MY CYNOSURE DRAWER -->
-  <aside class="drawer" id="myCynosureDrawer" role="dialog" aria-modal="true" aria-labelledby="myCynTitle" aria-hidden="true">
+  <aside class="drawer" id="myCynosureDrawer" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="myCynTitle" aria-hidden="true">
     <div class="drawer-head">
       <h2 id="myCynTitle">My Cynosure</h2>
       <button type="button" class="dialog-close" data-close="mycynosure" aria-label="Close My Cynosure">&times;</button>
     </div>
-    <div class="drawer-body" id="myCynBody"></div>
+    <div class="drawer-body" id="myCynBody" data-lenis-prevent></div>
   </aside>
 
   <!-- OTP DIALOG -->
-  <div class="modal-shell" id="otpModal" role="dialog" aria-modal="true" aria-labelledby="otpTitle" aria-hidden="true">
-    <div class="small-dialog" id="otpDialog"></div>
+  <div class="modal-shell" id="otpModal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="otpTitle" aria-hidden="true">
+    <div class="small-dialog" id="otpDialog" data-lenis-prevent></div>
   </div>
 
   <!-- DEMO PAYMENT GATEWAY MODAL -->
-  <div class="modal-shell" id="demoPayModal" role="dialog" aria-modal="true" aria-labelledby="demoPayTitle" aria-hidden="true">
-    <div class="small-dialog" id="demoPayDialog"></div>
+  <div class="modal-shell" id="demoPayModal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="demoPayTitle" aria-hidden="true">
+    <div class="small-dialog" id="demoPayDialog" data-lenis-prevent></div>
   </div>
 
   <!-- TOASTS & DEMO CONTAINERS -->
@@ -2552,6 +2945,8 @@
       DEMO_PRICE_BY_CATEGORY: { breads: 90, cakes: 650, desserts: 120, savoury: 110 } // used ONLY with ?demo=1
     };
 
+    // Gallery photos: every product has an `images` array with at least 4 slots.
+    // Drop files named assets/<id>.webp, .png, or .jpg (e.g. sourdough-boule-2.png) and they load automatically.
     const PRODUCTS = [
       // BREADS
       {
@@ -2559,6 +2954,7 @@
         category: 'breads',
         name: 'Slow-Fermented Sourdough',
         imageId: 'sourdough-boule',
+        images: ['sourdough-boule', 'sourdough-boule-2', 'sourdough-boule-3', 'sourdough-boule-4'],
         details: '45% whole wheat · slow-fermented',
         tags: ['Fresh daily'],
         variants: [
@@ -2572,6 +2968,7 @@
         category: 'breads',
         name: 'Whole Wheat Brown Bread',
         imageId: 'bread-bag-logo',
+        images: ['bread-bag-logo', 'bread-bag-logo-2', 'bread-bag-logo-3', 'bread-bag-logo-4'],
         details: '100% whole wheat · sliced',
         tags: ['Fresh daily'],
         variants: [
@@ -2585,6 +2982,7 @@
         category: 'breads',
         name: 'Seeded Loaf',
         imageId: 'bread-seeded-loaf',
+        images: ['bread-seeded-loaf', 'bread-seeded-loaf-2', 'bread-seeded-loaf-3', 'bread-seeded-loaf-4'],
         details: 'Sliced · baked fresh daily',
         tags: ['Fresh daily'],
         variants: [
@@ -2598,6 +2996,7 @@
         category: 'breads',
         name: 'Milk Bread',
         imageId: 'milk-bread',
+        images: ['milk-bread', 'milk-bread-2', 'milk-bread-3', 'milk-bread-4'],
         details: 'Baked fresh daily',
         tags: ['Fresh daily'],
         variants: [
@@ -2611,6 +3010,7 @@
         category: 'breads',
         name: 'Pistachio Bun',
         imageId: 'pistachio-bun',
+        images: ['pistachio-bun', 'pistachio-bun-2', 'pistachio-bun-3', 'pistachio-bun-4'],
         details: 'Baked fresh daily',
         tags: ['Fresh daily'],
         variants: [
@@ -2624,6 +3024,7 @@
         category: 'breads',
         name: 'Butter Croissant',
         imageId: 'croissant',
+        images: ['croissant', 'croissant-2', 'croissant-3', 'croissant-4'],
         details: 'Baked fresh daily',
         tags: ['Fresh daily'],
         variants: [
@@ -2639,6 +3040,7 @@
         category: 'cakes',
         name: 'Blueberry & Lemon Cake',
         imageId: 'cake-blueberry',
+        images: ['cake-blueberry', 'cake-blueberry-2', 'cake-blueberry-3', 'cake-blueberry-4'],
         details: '100% eggless · made to order',
         tags: ['Made to order'],
         variants: [
@@ -2652,6 +3054,7 @@
         category: 'cakes',
         name: 'Kiwi & Pomegranate Cake',
         imageId: 'cake-kiwi-pomegranate',
+        images: ['cake-kiwi-pomegranate', 'cake-kiwi-pomegranate-2', 'cake-kiwi-pomegranate-3', 'cake-kiwi-pomegranate-4'],
         details: '100% eggless · made to order',
         tags: ['Made to order'],
         variants: [
@@ -2665,6 +3068,7 @@
         category: 'cakes',
         name: 'Mango & Orange Cake',
         imageId: 'cake-mango',
+        images: ['cake-mango', 'cake-mango-2', 'cake-mango-3', 'cake-mango-4'],
         details: '100% eggless · made to order',
         tags: ['Made to order'],
         variants: [
@@ -2678,6 +3082,7 @@
         category: 'cakes',
         name: 'White Floral Rosette Cake',
         imageId: 'cake-white-rosette',
+        images: ['cake-white-rosette', 'cake-white-rosette-2', 'cake-white-rosette-3', 'cake-white-rosette-4'],
         details: '100% eggless · made to order',
         tags: ['Made to order'],
         variants: [
@@ -2691,6 +3096,7 @@
         category: 'cakes',
         name: 'Caramel & Nut Cake',
         imageId: 'cake-caramel-nut',
+        images: ['cake-caramel-nut', 'cake-caramel-nut-2', 'cake-caramel-nut-3', 'cake-caramel-nut-4'],
         details: '100% eggless · made to order',
         tags: ['Made to order'],
         variants: [
@@ -2704,6 +3110,7 @@
         category: 'cakes',
         name: 'Chocolate Truffle Cake',
         imageId: 'cake-chocolate-truffle',
+        images: ['cake-chocolate-truffle', 'cake-chocolate-truffle-2', 'cake-chocolate-truffle-3', 'cake-chocolate-truffle-4'],
         details: 'Callebaut Belgian chocolate · made to order',
         tags: ['Made to order', 'Belgian chocolate'],
         variants: [
@@ -2717,6 +3124,7 @@
         category: 'cakes',
         name: 'New York Baked Cheesecake',
         imageId: 'cheesecake-ny',
+        images: ['cheesecake-ny', 'cheesecake-ny-2', 'cheesecake-ny-3', 'cheesecake-ny-4'],
         details: '100% eggless · made to order',
         tags: ['Made to order'],
         variants: [
@@ -2733,6 +3141,7 @@
         category: 'desserts',
         name: 'Fudgy Brownie',
         imageId: 'brownie-slice',
+        images: ['brownie-slice', 'brownie-slice-2', 'brownie-slice-3', 'brownie-slice-4'],
         details: 'Made with Callebaut Belgian chocolate',
         tags: ['Belgian chocolate'],
         variants: [
@@ -2747,6 +3156,7 @@
         category: 'desserts',
         name: 'Glazed Chocolate Donut',
         imageId: 'donut-glazed',
+        images: ['donut-glazed', 'donut-glazed-2', 'donut-glazed-3', 'donut-glazed-4'],
         details: '100% eggless',
         tags: ['Fresh daily'],
         variants: [
@@ -2760,6 +3170,7 @@
         category: 'desserts',
         name: 'Dessert Jar',
         imageId: 'dessert-jar-logo',
+        images: ['dessert-jar-logo', 'dessert-jar-logo-2', 'dessert-jar-logo-3', 'dessert-jar-logo-4'],
         details: '100% eggless · layered fresh',
         tags: ['Made to order'],
         variants: [
@@ -2773,6 +3184,7 @@
         category: 'desserts',
         name: 'Fruit Tartlet',
         imageId: 'tartlet-fruit',
+        images: ['tartlet-fruit', 'tartlet-fruit-2', 'tartlet-fruit-3', 'tartlet-fruit-4'],
         details: 'Fresh fruit topping',
         tags: ['Fresh daily'],
         variants: [
@@ -2786,6 +3198,7 @@
         category: 'desserts',
         name: 'French Madeleines',
         imageId: 'madeleines',
+        images: ['madeleines', 'madeleines-2', 'madeleines-3', 'madeleines-4'],
         details: '100% eggless · fresh batch',
         tags: ['Fresh daily'],
         variants: [
@@ -2799,6 +3212,7 @@
         category: 'desserts',
         name: 'Cold Cheesecake',
         imageId: 'cheesecake-cold',
+        images: ['cheesecake-cold', 'cheesecake-cold-2', 'cheesecake-cold-3', 'cheesecake-cold-4'],
         details: '100% eggless · chilled dessert',
         tags: ['Made to order'],
         variants: [
@@ -2814,6 +3228,7 @@
         category: 'savoury',
         name: 'Veg Focaccia',
         imageId: 'focaccia-veg',
+        images: ['focaccia-veg', 'focaccia-veg-2', 'focaccia-veg-3', 'focaccia-veg-4'],
         details: 'Baked fresh daily',
         tags: ['Fresh daily'],
         variants: [
@@ -2827,6 +3242,7 @@
         category: 'savoury',
         name: 'Stuffed Cheese Garlic Bread',
         imageId: 'cheese-garlic-bread',
+        images: ['cheese-garlic-bread', 'cheese-garlic-bread-2', 'cheese-garlic-bread-3', 'cheese-garlic-bread-4'],
         details: 'Baked fresh daily',
         tags: ['Fresh daily'],
         variants: [
@@ -2840,6 +3256,7 @@
         category: 'savoury',
         name: 'Stuffed Mini Buns',
         imageId: 'bun-stuffed',
+        images: ['bun-stuffed', 'bun-stuffed-2', 'bun-stuffed-3', 'bun-stuffed-4'],
         details: 'Baked fresh daily',
         tags: ['Fresh daily'],
         variants: [
@@ -2853,6 +3270,7 @@
         category: 'savoury',
         name: 'Savoury Bake',
         imageId: 'savoury-bake',
+        images: ['savoury-bake', 'savoury-bake-2', 'savoury-bake-3', 'savoury-bake-4'],
         details: 'Baked fresh daily',
         tags: ['Fresh daily'],
         variants: [
@@ -3019,24 +3437,67 @@
       return '<svg viewBox="0 0 48 48" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 29c0-9 7-15 16-15s16 6 16 15c0 4-3 6-7 6H15c-4 0-7-2-7-6z"/><path d="M17 17l3 7M24 15l3 8M31 17l2 6"/></svg>';
     }
 
-    // Try assets/<imageId>.webp -> assets/<imageId>.png -> built-in square icon placeholder
+    // Try assets/<imageId>.webp -> assets/<imageId>.png -> assets/<imageId>.jpg -> built-in square icon placeholder
     function mountProductImage(container, product, compactThumb) {
       container.innerHTML = '';
       const img = document.createElement('img');
       img.alt = product.name;
       img.decoding = 'async';
       img.loading = 'lazy';
-      let triedPng = false;
-      img.src = 'assets/' + product.imageId + '.webp';
+      const exts = ['.webp', '.png', '.jpg'];
+      let attempt = 0;
+      img.src = 'assets/' + product.imageId + exts[0];
       img.onerror = function () {
-        if (!triedPng) {
-          triedPng = true;
-          img.src = 'assets/' + product.imageId + '.png';
+        attempt++;
+        if (attempt < exts.length) {
+          img.src = 'assets/' + product.imageId + exts[attempt];
         } else {
           container.innerHTML =
             '<div class="img-placeholder' + (compactThumb ? ' is-compact' : '') + '" role="img" aria-label="' + escHtml(product.name + ' illustration') + '">' +
               bakeryIconSvg(product.category) +
               '<span class="sr-only">' + escHtml(product.name) + '</span>' +
+            '</div>';
+        }
+      };
+      container.appendChild(img);
+    }
+
+    // Return at least 4 gallery image IDs per product
+    function getProductGalleryIds(product) {
+      const list = Array.isArray(product.images) && product.images.length
+        ? product.images.slice()
+        : [product.imageId];
+      for (let i = list.length + 1; i <= 4; i++) {
+        list.push(product.imageId + '-' + i);
+      }
+      return list;
+    }
+
+    // Mount a single gallery slide or thumbnail (.webp -> .png -> .jpg -> clean slot placeholder)
+    function mountGalleryImage(container, imageId, product, slideNum, totalSlides, isThumb) {
+      container.innerHTML = '';
+      const img = document.createElement('img');
+      img.alt = product.name + ' — photo ' + slideNum + ' of ' + totalSlides;
+      img.decoding = 'async';
+      img.loading = slideNum === 1 ? 'eager' : 'lazy';
+      const exts = ['.webp', '.png', '.jpg'];
+      let attempt = 0;
+      img.src = 'assets/' + imageId + exts[0];
+      img.onerror = function () {
+        attempt++;
+        if (attempt < exts.length) {
+          img.src = 'assets/' + imageId + exts[attempt];
+        } else if (isThumb) {
+          container.innerHTML =
+            '<div class="qv-thumb-slot" aria-hidden="true">' +
+              bakeryIconSvg(product.category) +
+              '<span class="qv-thumb-slot-num">' + slideNum + '</span>' +
+            '</div>';
+        } else {
+          container.innerHTML =
+            '<div class="qv-gal-placeholder-slot" role="img" aria-label="' + escHtml(product.name + ' photo ' + slideNum + ' of ' + totalSlides) + '">' +
+              bakeryIconSvg(product.category) +
+              '<span class="qv-gal-placeholder-label">Photo ' + slideNum + ' of ' + totalSlides + '</span>' +
             '</div>';
         }
       };
@@ -3208,7 +3669,9 @@
       }
     }
 
-    // Focus trap & ESC
+    let qvGalleryStep = null;
+
+    // Focus trap, ESC & Quick View arrow-key gallery navigation
     document.addEventListener('keydown', function (e) {
       const top = secondaryModal || activeOverlay;
       if (!top) return;
@@ -3216,6 +3679,10 @@
         e.preventDefault();
         closeTopOverlay();
         return;
+      }
+      if (top === qvModal && typeof qvGalleryStep === 'function') {
+        if (e.key === 'ArrowRight') { e.preventDefault(); qvGalleryStep(1); return; }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); qvGalleryStep(-1); return; }
       }
       if (e.key === 'Tab') {
         const list = getFocusable(top);
@@ -3240,6 +3707,12 @@
       btn.addEventListener('click', closeTopOverlay);
     });
 
+    // Guarantee native wheel & touch scrolling inside all modals/drawers (never intercepted by Lenis)
+    [qvModal, cartDrawer, checkoutDrawer, myCynosureDrawer, otpModal, demoPayModal].forEach(function (ov) {
+      ov.addEventListener('wheel', function (e) { e.stopPropagation(); }, { passive: true });
+      ov.addEventListener('touchmove', function (e) { e.stopPropagation(); }, { passive: true });
+    });
+
     // Init Lenis 1.1.13 smooth scroll + unified scroll-linked hero motion
     function initSmoothScroll() {
       if (!prefersReduced && typeof window.Lenis === 'function') {
@@ -3247,7 +3720,10 @@
           lenis = new window.Lenis({
             duration: 1.15,
             easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
-            smoothWheel: true
+            smoothWheel: true,
+            prevent: function (node) {
+              return Boolean(node && node.closest && node.closest('[data-lenis-prevent], .modal-shell, .drawer'));
+            }
           });
         } catch (e) { lenis = null; }
       }
@@ -4121,78 +4597,242 @@
       menuObserver.observe(productGrid);
     }
 
-    // QUICK VIEW MODAL
+    // QUICK VIEW MODAL (Multi-image swipe gallery + smooth vertical scroll + sticky price/cart bar)
     function openQuickView(productId) {
       const product = getProductById(productId);
       if (!product) return;
       let vIdx = selectedVariants[product.id] || 0;
       let qty = 1;
+      let activeSlide = 0;
 
-      function renderQv() {
-        const info = formatProductPriceLabel(product, vIdx, false);
-        const desc = product.description || 'Baked fresh. 100% eggless.';
-        const tags = ['100% Eggless'].concat((product.tags || []).slice(0, 2));
+      const galleryIds = getProductGalleryIds(product);
+      const totalSlides = galleryIds.length;
+      const desc = product.description || 'Baked fresh. 100% eggless.';
+      const tags = ['100% Eggless'].concat((product.tags || []).slice(0, 2));
 
-        qvDialog.innerHTML =
-          '<button type="button" class="dialog-close" id="qvCloseBtn" aria-label="Close quick view">&times;</button>' +
-          '<div class="qv-media" id="qvMedia"></div>' +
-          '<div class="qv-body">' +
-            '<div class="card-tags">' + tags.map(function (t, i) { return '<span class="card-tag' + (i === 0 ? ' is-eggless' : '') + '">' + escHtml(t) + '</span>'; }).join('') + '</div>' +
-            '<h2 id="qvTitle">' + escHtml(product.name) + '</h2>' +
-            '<p class="qv-desc">' + escHtml(desc) + '</p>' +
-            (product.details ? '<ul class="qv-details-list"><li class="card-tag">' + escHtml(product.details) + '</li></ul>' : '') +
-            (product.variants && product.variants.length
-              ? '<div class="variant-row" id="qvVariants">' + product.variants.map(function (v, i) {
-                  return '<button type="button" class="variant-pill' + (i === vIdx ? ' is-active' : '') + '" data-v="' + i + '">' + escHtml(v.label) + '</button>';
-                }).join('') + '</div>'
-              : '') +
-            '<div class="qv-price">' +
-              (info.isRequest
-                ? '<span class="price-request-badge">Price on request</span>'
-                : '<span>' + escHtml(info.priceText) + '</span>' +
-                  (info.isApprox ? '<span class="price-approx">around</span>' : '') +
-                  (info.isDemo ? '<span class="demo-price-note">Sample</span>' : '')) +
+      qvDialog.innerHTML =
+        '<div class="qv-sheet-top" id="qvSheetTop" aria-hidden="true"><span class="qv-grab-bar"></span></div>' +
+        '<button type="button" class="dialog-close" id="qvCloseBtn" aria-label="Close quick view">&times;</button>' +
+        '<div class="qv-scroll" id="qvScroll" data-lenis-prevent>' +
+          '<div class="qv-grid">' +
+            '<div class="qv-gallery">' +
+              '<div class="qv-gallery-stage">' +
+                '<span class="qv-gal-counter" id="qvGalCounter">1 / ' + totalSlides + '</span>' +
+                '<button type="button" class="qv-gal-btn is-prev" id="qvGalPrev" aria-label="Previous photo">' +
+                  '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>' +
+                '</button>' +
+                '<div class="qv-gallery-track" id="qvGalTrack" role="region" aria-roledescription="carousel" aria-label="' + escHtml(product.name + ' photos') + '"></div>' +
+                '<button type="button" class="qv-gal-btn is-next" id="qvGalNext" aria-label="Next photo">' +
+                  '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>' +
+                '</button>' +
+              '</div>' +
+              '<div class="qv-gal-dots" id="qvGalDots" role="tablist" aria-label="Choose product photo"></div>' +
+              '<div class="qv-gal-thumbs" id="qvGalThumbs"></div>' +
             '</div>' +
-            '<div class="qv-controls" id="qvControls"></div>' +
-          '</div>';
+            '<div class="qv-body">' +
+              '<div class="card-tags">' + tags.map(function (t, i) { return '<span class="card-tag' + (i === 0 ? ' is-eggless' : '') + '">' + escHtml(t) + '</span>'; }).join('') + '</div>' +
+              '<h2 id="qvTitle">' + escHtml(product.name) + '</h2>' +
+              '<p class="qv-desc">' + escHtml(desc) + '</p>' +
+              (product.details ? '<ul class="qv-details-list"><li class="card-tag">' + escHtml(product.details) + '</li></ul>' : '') +
+              (product.variants && product.variants.length
+                ? '<div class="qv-opt-label">Choose size / pack</div>' +
+                  '<div class="variant-row" id="qvVariants">' + product.variants.map(function (v, i) {
+                    return '<button type="button" class="variant-pill' + (i === vIdx ? ' is-active' : '') + '" data-v="' + i + '">' + escHtml(v.label) + '</button>';
+                  }).join('') + '</div>'
+                : '') +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="qv-sticky-foot" id="qvStickyFoot"></div>';
 
-        const qvMedia = qvDialog.querySelector('#qvMedia');
-        mountProductImage(qvMedia, product, false);
-        attachCardTilt(qvMedia, qvMedia);
+      const qvScroll = qvDialog.querySelector('#qvScroll');
+      const qvGalTrack = qvDialog.querySelector('#qvGalTrack');
+      const qvGalCounter = qvDialog.querySelector('#qvGalCounter');
+      const qvGalDots = qvDialog.querySelector('#qvGalDots');
+      const qvGalThumbs = qvDialog.querySelector('#qvGalThumbs');
+      const qvStickyFoot = qvDialog.querySelector('#qvStickyFoot');
+      const qvSheetTop = qvDialog.querySelector('#qvSheetTop');
 
-        qvDialog.querySelector('#qvCloseBtn').addEventListener('click', closeTopOverlay);
-        qvDialog.querySelectorAll('#qvVariants button').forEach(function (b) {
-          b.addEventListener('click', function () {
-            vIdx = Number(b.dataset.v);
-            selectedVariants[product.id] = vIdx;
-            refreshAllMenuCardStates();
-            renderQv();
-          });
+      // Mount all 4+ gallery slides, dots & thumbnail buttons
+      galleryIds.forEach(function (imgId, idx) {
+        const slide = document.createElement('div');
+        slide.className = 'qv-gallery-slide';
+        mountGalleryImage(slide, imgId, product, idx + 1, totalSlides, false);
+        qvGalTrack.appendChild(slide);
+
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'qv-gal-dot' + (idx === 0 ? ' is-active' : '');
+        dot.setAttribute('aria-label', 'Photo ' + (idx + 1) + ' of ' + totalSlides);
+        dot.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+        dot.addEventListener('click', function () { goToSlide(idx); });
+        qvGalDots.appendChild(dot);
+
+        const thumb = document.createElement('button');
+        thumb.type = 'button';
+        thumb.className = 'qv-gal-thumb' + (idx === 0 ? ' is-active' : '');
+        thumb.setAttribute('aria-label', 'View photo ' + (idx + 1));
+        mountGalleryImage(thumb, imgId, product, idx + 1, totalSlides, true);
+        thumb.addEventListener('click', function () { goToSlide(idx); });
+        qvGalThumbs.appendChild(thumb);
+      });
+
+      function syncGalleryIndicators(idx) {
+        activeSlide = Math.max(0, Math.min(totalSlides - 1, idx));
+        qvGalCounter.textContent = (activeSlide + 1) + ' / ' + totalSlides;
+        qvGalDots.querySelectorAll('.qv-gal-dot').forEach(function (d, i) {
+          d.classList.toggle('is-active', i === activeSlide);
+          d.setAttribute('aria-selected', i === activeSlide ? 'true' : 'false');
         });
-
-        const ctrl = qvDialog.querySelector('#qvControls');
-        if (info.isRequest) {
-          ctrl.innerHTML = '<a class="btn btn-primary" href="' + waPriceAskUrl(product.name) + '" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>';
-        } else {
-          ctrl.innerHTML =
-            '<div class="qty-stepper"><button type="button" id="qvMinus" aria-label="Decrease quantity">−</button><span id="qvQty">' + qty + '</span><button type="button" id="qvPlus" aria-label="Increase quantity">+</button></div>' +
-            '<button type="button" class="btn btn-outline" id="qvAdd">Add to cart</button>' +
-            '<button type="button" class="btn btn-primary" id="qvOrder">Order now</button>';
-          ctrl.querySelector('#qvMinus').addEventListener('click', function () { if (qty > 1) { qty--; ctrl.querySelector('#qvQty').textContent = qty; } });
-          ctrl.querySelector('#qvPlus').addEventListener('click', function () { qty++; ctrl.querySelector('#qvQty').textContent = qty; });
-          ctrl.querySelector('#qvAdd').addEventListener('click', function () {
-            addToCart(product.id, vIdx, qty, qvMedia.querySelector('img') || qvMedia);
-            closeTopOverlay();
-          });
-          ctrl.querySelector('#qvOrder').addEventListener('click', function () {
-            addToCart(product.id, vIdx, qty, null, true);
-            closeTopOverlay();
-            openCheckout(1);
-          });
-        }
+        qvGalThumbs.querySelectorAll('.qv-gal-thumb').forEach(function (t, i) {
+          t.classList.toggle('is-active', i === activeSlide);
+        });
       }
 
-      renderQv();
+      function goToSlide(idx) {
+        const wrapped = ((idx % totalSlides) + totalSlides) % totalSlides;
+        const w = qvGalTrack.clientWidth || 1;
+        qvGalTrack.scrollTo({ left: wrapped * w, behavior: prefersReduced ? 'auto' : 'smooth' });
+        syncGalleryIndicators(wrapped);
+      }
+
+      qvGalleryStep = function (delta) {
+        goToSlide(activeSlide + delta);
+      };
+
+      qvDialog.querySelector('#qvGalPrev').addEventListener('click', function () { goToSlide(activeSlide - 1); });
+      qvDialog.querySelector('#qvGalNext').addEventListener('click', function () { goToSlide(activeSlide + 1); });
+
+      let galScrollRaf = 0;
+      qvGalTrack.addEventListener('scroll', function () {
+        if (galScrollRaf) return;
+        galScrollRaf = requestAnimationFrame(function () {
+          galScrollRaf = 0;
+          const w = qvGalTrack.clientWidth || 1;
+          const idx = Math.round(qvGalTrack.scrollLeft / w);
+          if (idx !== activeSlide) syncGalleryIndicators(idx);
+        });
+      }, { passive: true });
+
+      // Smooth mouse click-and-drag on desktop gallery
+      let mouseDragging = false;
+      let dragStartX = 0;
+      let dragStartScroll = 0;
+      qvGalTrack.addEventListener('pointerdown', function (e) {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        mouseDragging = true;
+        dragStartX = e.clientX;
+        dragStartScroll = qvGalTrack.scrollLeft;
+        qvGalTrack.classList.add('is-dragging');
+        try { qvGalTrack.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      qvGalTrack.addEventListener('pointermove', function (e) {
+        if (!mouseDragging) return;
+        qvGalTrack.scrollLeft = dragStartScroll - (e.clientX - dragStartX);
+      });
+      function endMouseDrag() {
+        if (!mouseDragging) return;
+        mouseDragging = false;
+        qvGalTrack.classList.remove('is-dragging');
+        const w = qvGalTrack.clientWidth || 1;
+        goToSlide(Math.round(qvGalTrack.scrollLeft / w));
+      }
+      qvGalTrack.addEventListener('pointerup', endMouseDrag);
+      qvGalTrack.addEventListener('pointercancel', endMouseDrag);
+
+      // Easy drag-down on mobile top handle to close sheet
+      let sheetDragY = 0;
+      let sheetDragging = false;
+      qvSheetTop.addEventListener('pointerdown', function (e) {
+        sheetDragging = true;
+        sheetDragY = e.clientY;
+        qvDialog.style.transition = 'none';
+        try { qvSheetTop.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      qvSheetTop.addEventListener('pointermove', function (e) {
+        if (!sheetDragging) return;
+        const dy = Math.max(0, e.clientY - sheetDragY);
+        qvDialog.style.transform = 'translateY(' + dy + 'px)';
+      });
+      function endSheetDrag(e) {
+        if (!sheetDragging) return;
+        sheetDragging = false;
+        const dy = Math.max(0, (e && e.clientY ? e.clientY : sheetDragY) - sheetDragY);
+        qvDialog.style.transition = '';
+        qvDialog.style.transform = '';
+        if (dy > 80) closeTopOverlay();
+      }
+      qvSheetTop.addEventListener('pointerup', endSheetDrag);
+      qvSheetTop.addEventListener('pointercancel', endSheetDrag);
+
+      qvDialog.querySelector('#qvCloseBtn').addEventListener('click', closeTopOverlay);
+
+      // Update ONLY the sticky price + action footer when variant changes (never resets gallery or scroll!)
+      function renderQvFooter() {
+        const info = formatProductPriceLabel(product, vIdx, false);
+        const varLabel = (product.variants && product.variants[vIdx]) ? product.variants[vIdx].label : '';
+
+        qvDialog.querySelectorAll('#qvVariants button').forEach(function (b) {
+          b.classList.toggle('is-active', Number(b.dataset.v) === vIdx);
+        });
+
+        if (info.isRequest) {
+          qvStickyFoot.innerHTML =
+            '<div class="qv-foot-price-wrap"><span class="price-request-badge">Price on request</span></div>' +
+            '<div class="qv-controls"><div class="qv-foot-btns is-single">' +
+              '<a class="btn btn-primary" href="' + waPriceAskUrl(product.name) + '" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>' +
+            '</div></div>';
+          return;
+        }
+
+        qvStickyFoot.innerHTML =
+          '<div class="qv-foot-price-wrap">' +
+            '<span class="qv-price-val">' + escHtml(info.priceText) + '</span>' +
+            (info.isApprox ? '<span class="price-approx">around</span>' : '') +
+            (varLabel ? '<span class="qv-foot-var-chip">' + escHtml(varLabel) + '</span>' : '') +
+            (info.isDemo ? '<span class="demo-price-note">Sample</span>' : '') +
+          '</div>' +
+          '<div class="qv-controls">' +
+            '<div class="qty-stepper">' +
+              '<button type="button" id="qvMinus" aria-label="Decrease quantity">−</button>' +
+              '<span id="qvQty">' + qty + '</span>' +
+              '<button type="button" id="qvPlus" aria-label="Increase quantity">+</button>' +
+            '</div>' +
+            '<div class="qv-foot-btns">' +
+              '<button type="button" class="btn btn-outline" id="qvAdd">Add to cart</button>' +
+              '<button type="button" class="btn btn-primary" id="qvOrder">Order now</button>' +
+            '</div>' +
+          '</div>';
+
+        qvStickyFoot.querySelector('#qvMinus').addEventListener('click', function () {
+          if (qty > 1) { qty--; qvStickyFoot.querySelector('#qvQty').textContent = qty; }
+        });
+        qvStickyFoot.querySelector('#qvPlus').addEventListener('click', function () {
+          qty++; qvStickyFoot.querySelector('#qvQty').textContent = qty;
+        });
+        qvStickyFoot.querySelector('#qvAdd').addEventListener('click', function () {
+          const activeImg = qvGalTrack.children[activeSlide] && qvGalTrack.children[activeSlide].querySelector('img');
+          addToCart(product.id, vIdx, qty, activeImg || qvGalTrack);
+          closeTopOverlay();
+        });
+        qvStickyFoot.querySelector('#qvOrder').addEventListener('click', function () {
+          addToCart(product.id, vIdx, qty, null, true);
+          closeTopOverlay();
+          openCheckout(1);
+        });
+      }
+
+      qvDialog.querySelectorAll('#qvVariants button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          vIdx = Number(b.dataset.v);
+          selectedVariants[product.id] = vIdx;
+          refreshAllMenuCardStates();
+          renderQvFooter();
+        });
+      });
+
+      renderQvFooter();
+      qvScroll.scrollTop = 0;
       openOverlay(qvModal, false);
     }
 

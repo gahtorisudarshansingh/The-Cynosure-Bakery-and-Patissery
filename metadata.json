@@ -2,5 +2,7 @@
   "name": "The Cynosure Bakery & Patisserie",
   "description": "100% eggless artisan home bakery in Jalandhar, Punjab. Fresh daily sourdough, whole-wheat loaves, custom eggless cakes, Belgian chocolate desserts, and savoury focaccia.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
